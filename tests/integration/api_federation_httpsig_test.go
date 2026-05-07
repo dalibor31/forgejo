@@ -45,7 +45,6 @@ func TestFederationHttpSigValidation(t *testing.T) {
 		userURL := fmt.Sprintf("%sapi/v1/activitypub/user-id/%d", u, userID)
 
 		user1 := unittest.AssertExistsAndLoadBean(t, &user.User{ID: 1})
-		_ = unittest.AssertExistsAndLoadBean(t, &user.User{ID: 2})
 
 		ctx, _ := contexttest.MockAPIContext(t, userURL)
 		clientFactory, err := activitypub.NewClientFactoryWithTimeout(60 * time.Second)

@@ -156,6 +156,10 @@ func NewClientKey(privKey []byte, pubKeyID string, alg setting.Algorithm) *Clien
 
 // RSAPrivateKey attempts to parse an RSA private key from the [ClientKey].
 func (k ClientKey) RSAPrivateKey() (*rsa.PrivateKey, error) {
+	if k.privKey == nil {
+		return nil, fmt.Errorf("nil private key")
+	}
+
 	switch k.alg {
 	case setting.AlgorithmRSARFC9421, setting.AlgorithmRSAPSSRFC9421, setting.AlgorithmRSASHA256CAVAGE, setting.AlgorithmRSASHA512CAVAGE:
 		privPem, _ := pem.Decode(k.privKey)
@@ -197,6 +201,10 @@ func (k ClientKey) RSAPublicKey() (*rsa.PublicKey, error) {
 
 // ECDSAPrivateKey attempts to parse an ECDSA private key from the [ClientKey].
 func (k ClientKey) ECDSAPrivateKey() (*ecdsa.PrivateKey, error) {
+	if k.privKey == nil {
+		return nil, fmt.Errorf("nil private key")
+	}
+
 	switch k.alg {
 	case setting.AlgorithmP256CAVAGE, setting.AlgorithmP256RFC9421, setting.AlgorithmP384CAVAGE, setting.AlgorithmP384RFC9421:
 		privPem, _ := pem.Decode(k.privKey)
@@ -206,7 +214,7 @@ func (k ClientKey) ECDSAPrivateKey() (*ecdsa.PrivateKey, error) {
 		}
 		ecdsaPriv, ok := pk.(*ecdsa.PrivateKey)
 		if !ok {
-			return nil, fmt.Errorf("invalid ECDSA P256 private key")
+			return nil, fmt.Errorf("invalid ECDSA private key")
 		}
 		return ecdsaPriv, nil
 	default:

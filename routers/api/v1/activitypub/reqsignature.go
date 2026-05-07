@@ -62,17 +62,14 @@ func verifyHTTPMessageSignature(ctx app_context.APIContext) (authenticated bool,
 
 	var fields httpsign9421.Fields
 	var headers []string
+	if hasBody {
+		headers = append(headers, "Content-Digest")
+	}
 	switch r.Method {
 	case http.MethodGet:
-		headers = setting.Federation.GetHeadersRFC9421
-		if hasBody {
-			headers = append(headers, "Content-Digest")
-		}
+		headers = append(headers, setting.Federation.GetHeadersRFC9421...)
 	case http.MethodPost:
-		headers = setting.Federation.PostHeadersRFC9421
-		if hasBody {
-			headers = append(headers, "Content-Digest")
-		}
+		headers = append(headers, setting.Federation.PostHeadersRFC9421...)
 	default:
 		return false, fmt.Errorf("unsupported request type: %v", r.Method)
 	}
@@ -113,6 +110,7 @@ func verifyHTTPMessageSignature(ctx app_context.APIContext) (authenticated bool,
 
 		if msgDetails.KeyID == nil {
 			log.Warn("signature: %s nil key ID", name)
+			continue
 		}
 		keyID := *msgDetails.KeyID
 
