@@ -8,8 +8,7 @@
 .list-header-sort {
   display: flex;
   align-items: center;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-inline: 1rem;
 }
 
 .list-header-search {
@@ -19,7 +18,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: .5rem;
-  min-width: 200px; /* to enable flexbox wrapping on mobile */
+  min-inline-size: 200px; /* to enable flexbox wrapping on mobile */
 }
 
 .list-header-search .input {
@@ -35,6 +34,6 @@
   }
   .list-header-sort {
     order: 2;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }

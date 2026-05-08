@@ -1,5 +1,5 @@
 #user-heatmap {
-  width: 100%;
+  inline-size: 100%;
   font-size: 9px;
   position: relative;
 }
@@ -39,20 +39,20 @@
 #user-heatmap .total-contributions {
   font-size: 11px;
   position: absolute;
-  bottom: 0;
-  left: 25px;
+  inset-block-end: 0;
+  inset-inline-start: 25px;
 }
 
 @media (max-width: 1200px) {
   #user-heatmap .total-contributions {
-    left: 21px;
+    inset-inline-start: 21px;
   }
 }
 
 @media (max-width: 1000px) {
   #user-heatmap .total-contributions {
     font-size: 10px;
-    left: 17px;
-    bottom: -4px;
+    inset-inline-start: 17px;
+    inset-block-end: -4px;
   }
 }

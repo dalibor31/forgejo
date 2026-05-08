@@ -607,8 +607,7 @@ export default {
 </template>
 <style scoped>
 .action-view-body {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-block: 12px;
   display: flex;
   gap: 12px;
 }
@@ -617,7 +616,7 @@ export default {
 /* action view header */
 
 .action-view-header {
-  margin-top: 8px;
+  margin-block-start: 8px;
 }
 
 .action-info-summary {
@@ -625,7 +624,7 @@ export default {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-block-end: 8px;
 }
 
 .action-info-summary-title {
@@ -638,7 +637,7 @@ export default {
   display: flex;
   align-items: center;
   gap: var(--button-spacing);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .action-info-summary-actions > button {
@@ -656,13 +655,13 @@ export default {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-left: 28px;
+  margin-inline-start: 28px;
 }
 
 @media (max-width: 767.98px) {
   .action-commit-summary {
-    margin-left: 0;
-    margin-top: 8px;
+    margin-inline-start: 0;
+    margin-block-start: 8px;
   }
 }
 
@@ -670,12 +669,12 @@ export default {
 /* action view left */
 
 .action-view-left {
-  width: 30%;
-  max-width: 400px;
+  inline-size: 30%;
+  max-inline-size: 400px;
   position: sticky;
-  top: 12px;
-  max-height: 100vh;
-  overflow-y: auto;
+  inset-block-start: 12px;
+  max-block-size: 100vh;
+  overflow-block: auto;
   background: var(--color-body);
   z-index: 2; /* above .job-info-header */
 }
@@ -688,9 +687,9 @@ export default {
 
 .job-artifacts-title {
   font-size: 18px;
-  margin-top: 16px;
+  margin-block-start: 16px;
   padding: 16px 10px 0 20px;
-  border-top: 1px solid var(--color-secondary);
+  border-block-start: 1px solid var(--color-secondary);
 }
 
 .job-artifacts-item {
@@ -701,12 +700,12 @@ export default {
 }
 
 .job-artifacts-list {
-  padding-left: 12px;
+  padding-inline-start: 12px;
   list-style: none;
 }
 
 .job-artifacts-icon {
-  padding-right: 3px;
+  padding-inline-end: 3px;
 }
 
 .job-brief-list {
@@ -736,7 +735,7 @@ export default {
 }
 
 .job-brief-item:first-of-type {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 
 .job-brief-item .job-brief-rerun {
@@ -750,8 +749,8 @@ export default {
 
 .job-brief-item .job-brief-item-left {
   display: flex;
-  width: 100%;
-  min-width: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
 }
 
 .job-brief-item .job-brief-item-left span {
@@ -761,7 +760,7 @@ export default {
 
 .job-brief-item .job-brief-item-left .job-brief-name {
   display: block;
-  width: 70%;
+  inline-size: 70%;
 }
 
 .job-brief-item .job-brief-item-right {
@@ -775,8 +774,8 @@ export default {
 .action-view-right {
   flex: 1;
   color: var(--color-console-fg-subtle);
-  max-height: 100%;
-  width: 70%;
+  max-block-size: 100%;
+  inline-size: 70%;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--color-console-border);
@@ -827,7 +826,7 @@ export default {
 }
 
 .action-view-right .ui.dropdown.dark-dropdown .menu > .divider {
-  border-top-color: var(--color-console-menu-border);
+  border-block-start-color: var(--color-console-menu-border);
 }
 
 .action-view-right .ui.pointing.dropdown.dark-dropdown > .menu:not(.hidden)::after {
@@ -843,8 +842,8 @@ export default {
   align-items: center;
   padding: 0 12px;
   position: sticky;
-  top: 0;
-  height: 60px;
+  inset-block-start: 0;
+  block-size: 60px;
   z-index: 1; /* above .job-step-container */
   background: var(--color-console-bg);
   border-radius: 3px;
@@ -877,10 +876,10 @@ export default {
     flex-direction: column;
   }
   .action-view-left, .action-view-right {
-    width: 100%;
+    inline-size: 100%;
   }
   .action-view-left {
-    max-width: none;
+    max-inline-size: none;
   }
 }
 </style>
@@ -890,8 +889,8 @@ export default {
 /* selectors here are intentionally exact to only match fullscreen */
 
 .full.height > .action-view-right {
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   padding: 0;
   border-radius: 0;
 }
@@ -901,7 +900,7 @@ export default {
 }
 
 .full.height > .action-view-right > .job-step-container {
-  height: calc(100% - 60px);
+  block-size: calc(100% - 60px);
   border-radius: 0;
 }
 

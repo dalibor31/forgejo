@@ -4,11 +4,11 @@
 }
 
 .lines-escape {
-  width: 0;
+  inline-size: 0;
 }
 
 .lines-code {
-  padding-left: 5px;
+  padding-inline-start: 5px;
 }
 
 .file-view tr.active .lines-num,
@@ -18,7 +18,7 @@
 }
 
 .file-view tr.active:last-of-type .lines-code {
-  border-bottom-right-radius: var(--border-radius);
+  border-end-end-radius: var(--border-radius);
 }
 
 .file-view tr.active .lines-num {
@@ -32,8 +32,8 @@
 .file-view tr.active .lines-num::before {
   content: "";
   position: absolute;
-  left: 0;
-  width: 2px;
-  height: 100%;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  block-size: 100%;
   background: var(--color-highlight-fg);
 }

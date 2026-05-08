@@ -1,6 +1,6 @@
 .asciinema-player-container {
-  width: 100%;
-  height: auto;
+  inline-size: 100%;
+  block-size: auto;
 }
 
 .ap-terminal {

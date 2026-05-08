@@ -10,12 +10,12 @@
    so we need to put it on the parent. */
 .gitea-select::after {
   position: absolute;
-  top: 12px;
-  right: 8px;
+  inset-block-start: 12px;
+  inset-inline-end: 8px;
   pointer-events: none;
   content: "";
-  width: 14px;
-  height: 14px;
+  inline-size: 14px;
+  block-size: 14px;
   mask-size: cover;
   -webkit-mask-size: cover;
   mask-image: var(--octicon-chevron-right);

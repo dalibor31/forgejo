@@ -38,23 +38,23 @@
 
 .issue-content-left {
   margin: 0 !important;
-  width: calc(100% - 316px);
+  inline-size: calc(100% - 316px);
 }
 
 .issue-content-right {
   margin: 0 !important;
-  width: 300px;
+  inline-size: 300px;
 }
 
 .issue-content-right .dropdown > .menu {
-  max-width: 270px;
-  min-width: 0;
+  max-inline-size: 270px;
+  min-inline-size: 0;
 }
 
 @media (max-width: 767.98px) {
   .issue-content-left,
   .issue-content-right {
-    width: 100%;
+    inline-size: 100%;
   }
 }
 
@@ -69,26 +69,25 @@
 }
 
 .repository .issue-content-right #deadlineForm input {
-  width: 12.8rem;
+  inline-size: 12.8rem;
   border-radius: var(--border-radius) 0 0 var(--border-radius);
-  border-right: 0;
+  border-inline-end: 0;
   white-space: nowrap;
 }
 
 .repository .issue-content-right .filter.menu {
-  max-height: 500px;
-  overflow-x: auto;
+  max-block-size: 500px;
+  overflow-inline: auto;
 }
 
 .repository .filter.menu .label-filter .menu .info {
   display: inline-block;
   padding: 0.5rem 0;
   font-size: 12px;
-  width: 100%;
+  inline-size: 100%;
   white-space: nowrap;
-  margin-left: 10px;
-  margin-right: 8px;
-  text-align: left;
+  margin-inline: 10px 8px;
+  text-align: start;
 }
 
 .repository .filter.menu .label-filter .menu .info code {
@@ -100,59 +99,57 @@
 
 /* make all issue filter dropdown menus popup leftward, to avoid go out the viewport (right side) */
 .repository .filter.menu .ui.dropdown .menu {
-  max-height: 500px;
-  max-width: 300px;
-  overflow-x: hidden;
-  right: 0;
-  left: auto;
+  max-block-size: 500px;
+  max-inline-size: 300px;
+  overflow-inline: hidden;
+  inset-inline: auto 0;
 }
 
 /* the label-filter is the first dropdown, it shouldn't be shown leftward, otherwise it may go out the viewport (left side) */
 .repository .filter.menu .ui.dropdown.label-filter .menu {
-  min-width: max-content;
-  right: unset;
-  left: 0;
+  min-inline-size: max-content;
+  inset-inline-end: unset;
+  inset-inline-start: 0;
 }
 
 .repository .select-label .desc {
-  padding-left: 23px;
+  padding-inline-start: 23px;
   white-space: normal;
   display: block;
-  margin-top: 2px;
+  margin-block-start: 2px;
 }
 
 /* For the secondary pointing menu, respect its own border-bottom */
 /* style reference: https://semantic-ui.com/collections/menu.html#pointing */
 .repository .ui.tabs.container .ui.menu:not(.secondary.pointing) {
-  border-bottom: 0;
+  border-block-end: 0;
 }
 
 .repository .ui.tabs.divider {
-  margin-top: -1px;
-  margin-bottom: 12px;
+  margin-block: -1px 12px;
 }
 
 .repository .clone-panel #repo-clone-url {
-  width: 320px;
+  inline-size: 320px;
   border-radius: 0;
 }
 
 @media (max-width: 991.98px) {
   .repository .clone-panel #repo-clone-url {
-    width: 200px;
+    inline-size: 200px;
   }
 }
 
 @media (max-width: 390px) {
   .repository .clone-panel #repo-clone-url {
-    width: 0;
+    inline-size: 0;
     flex-grow: 1;
   }
 }
 
 .repository .ui.action.input.clone-panel > button + button,
 .repository .ui.action.input.clone-panel > button + input {
-  margin-left: -1px; /* make the borders overlap to avoid double borders */
+  margin-inline-start: -1px; /* make the borders overlap to avoid double borders */
 }
 
 .repository .clone-panel > button:first-of-type {
@@ -166,8 +163,7 @@
 /* Dropdown alignment */
 .repository .clone-panel .dropdown .menu,
 .repository .folder-actions .dropdown .menu {
-  right: 0 !important;
-  left: auto !important;
+  inset-inline: auto 0 !important;
 }
 
 .repository.file.list .repo-description {
@@ -175,7 +171,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 5px;
-  margin-bottom: 5px;
+  margin-block-end: 5px;
 }
 
 @media (max-width: 767.98px) {
@@ -215,7 +211,7 @@ td .commit-summary {
 }
 
 .latest-commit .commit-status {
-  margin-right: 0.25em;
+  margin-inline-end: 0.25em;
 }
 
 @media (max-width: 767.98px) {
@@ -223,7 +219,7 @@ td .commit-summary {
     display: none;
   }
   .latest-commit .commit-summary {
-    margin-left: 8px;
+    margin-inline-start: 8px;
   }
 }
 
@@ -234,7 +230,7 @@ td .commit-summary {
 
 /* this is what limits the commit table width to a value that works on all viewport sizes */
 .repo-files-table-latest-commit-left {
-  max-width: calc(calc(min(100vw, 1280px)) - 145px - calc(2 * var(--page-margin-x)));
+  max-inline-size: calc(calc(min(100vw, 1280px)) - 145px - calc(2 * var(--page-margin-x)));
 }
 
 .repo-files-table-latest-commit-cell {
@@ -243,7 +239,7 @@ td .commit-summary {
   text-align: inherit;
   color: var(--color-text);
   vertical-align: inherit;
-  border-left: none;
+  border-inline-start: none;
   padding: 6px 5px 6px 10px;
 }
 
@@ -252,22 +248,21 @@ td .commit-summary {
 }
 
 .repository.file.list #repo-files-table tbody .svg {
-  margin-left: 3px;
-  margin-right: 5px;
+  margin-inline: 3px 5px;
 }
 
 @media (min-width: 767.98px) {
   #repo-files-table tbody > tr.commit-list td {
-    border-bottom: 1px solid var(--color-secondary);
+    border-block-end: 1px solid var(--color-secondary);
   }
 
   #repo-files-table tbody > tr:is(.entry, .has-parent):nth-child(2) td {
-    border-top: none;
+    border-block-start: none;
   }
 }
 
 .repository.file.list #repo-files-table tbody .svg.octicon-reply {
-  margin-right: 10px;
+  margin-inline-end: 10px;
 }
 
 .repository.file.list #repo-files-table tbody .svg.octicon-file-directory-fill,
@@ -283,54 +278,53 @@ td .commit-summary {
 }
 
 .repository.file.list #repo-files-table td:not(.repo-files-table-latest-commit-cell) {
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-block: 0;
   overflow: initial;
 }
 
 .repository.file.list #repo-files-table td.name {
-  width: 33%;
-  max-width: calc(100vw - 140px);
+  inline-size: 33%;
+  max-inline-size: calc(100vw - 140px);
 }
 
 @media (min-width: 1201px) {
   .repository.file.list #repo-files-table td.name {
-    max-width: 150px;
+    max-inline-size: 150px;
   }
 }
 
 @media (min-width: 992px) and (max-width: 1200px) {
   .repository.file.list #repo-files-table td.name {
-    max-width: 200px;
+    max-inline-size: 200px;
   }
 }
 
 @media (min-width: 768px) and (max-width: 991.98px) {
   .repository.file.list #repo-files-table td.name {
-    max-width: 300px;
+    max-inline-size: 300px;
   }
 }
 
 .repository.file.list #repo-files-table td.message {
   color: var(--color-text-light-1);
-  width: 66%;
+  inline-size: 66%;
 }
 
 @media (min-width: 1201px) {
   .repository.file.list #repo-files-table td.message {
-    max-width: 400px;
+    max-inline-size: 400px;
   }
 }
 
 @media (min-width: 992px) and (max-width: 1200px) {
   .repository.file.list #repo-files-table td.message {
-    max-width: 350px;
+    max-inline-size: 350px;
   }
 }
 
 @media (min-width: 768px) and (max-width: 991.98px) {
   .repository.file.list #repo-files-table td.message {
-    max-width: 250px;
+    max-inline-size: 250px;
   }
 }
 
@@ -343,19 +337,16 @@ td .commit-summary {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  width: 100%;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  inline-size: 100%;
+  padding-block: 8px;
 }
 
 .repository.file.list #repo-files-table td a:not(.sha, .author-wrapper) {
-  padding-top: 8px;
-  padding-bottom: 8px;
+  padding-block: 8px;
 }
 
 .repository.file.list #repo-files-table td .at {
-  margin-left: 3px;
-  margin-right: 3px;
+  margin-inline: 3px;
 }
 
 .repository.file.list #repo-files-table td > * {
@@ -367,11 +358,11 @@ td .commit-summary {
 }
 
 .repository.file.list #repo-files-table tr:last-of-type td:first-child {
-  border-bottom-left-radius: var(--border-radius);
+  border-end-start-radius: var(--border-radius);
 }
 
 .repository.file.list #repo-files-table tr:last-of-type td:last-child {
-  border-bottom-right-radius: var(--border-radius);
+  border-end-end-radius: var(--border-radius);
 }
 
 .repository.file.list #repo-files-table tr:hover {
@@ -380,9 +371,8 @@ td .commit-summary {
 
 .repository.file.list #repo-files-table tr.has-parent a {
   display: inline-block;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  width: calc(100% - 1.25rem);
+  padding-block: 8px;
+  inline-size: calc(100% - 1.25rem);
 }
 
 .repository.file.list .non-diff-file-content .header .icon {
@@ -419,8 +409,8 @@ td .commit-summary {
 }
 
 .code-search + #repo-files-table {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 .view-raw {
@@ -430,7 +420,7 @@ td .commit-summary {
 }
 
 .view-raw > * {
-  max-width: 100%;
+  max-inline-size: 100%;
 }
 
 .view-raw audio,
@@ -442,20 +432,20 @@ td .commit-summary {
 }
 
 .view-raw img[src$=".svg" i] {
-  max-height: 600px !important;
-  max-width: 600px !important;
+  max-block-size: 600px !important;
+  max-inline-size: 600px !important;
 }
 
 lazy-webc[tag="model-viewer"],
 model-viewer {
-  width: 100%;
-  height: 100vh;
+  inline-size: 100%;
+  block-size: 100vh;
 }
 
 lazy-webc[tag="pdf-object"],
 pdf-object {
-  width: 100%;
-  height: 100vh;
+  inline-size: 100%;
+  block-size: 100vh;
   border: none !important;
   display: flex;
   align-items: center;
@@ -476,7 +466,7 @@ citation-information .tab:not(.active) {
 }
 
 .repository.file.list .non-diff-file-content .csv {
-  overflow-x: auto;
+  overflow-inline: auto;
   padding: 0 !important;
 }
 
@@ -493,43 +483,43 @@ citation-information .tab:not(.active) {
 }
 
 .repository.file.list .sidebar {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 .repository.file.list .sidebar .svg {
-  width: 16px;
+  inline-size: 16px;
 }
 
 .repo-editor-header {
-  width: 100%;
+  inline-size: 100%;
 }
 
 .repo-editor-header input {
   vertical-align: middle !important;
-  width: auto !important;
+  inline-size: auto !important;
   padding: 7px 8px !important;
-  margin-right: 5px !important;
+  margin-inline-end: 5px !important;
 }
 
 .repository.file.editor .tabular.menu .svg {
-  margin-right: 5px;
+  margin-inline-end: 5px;
 }
 
 .repository.file.editor .commit-form-wrapper {
-  padding-left: 64px;
+  padding-inline-start: 64px;
 }
 
 .repository.file.editor .commit-form-wrapper .commit-avatar {
-  float: left;
-  margin-left: -64px;
-  width: 3em;
-  height: auto;
+  float: inline-start;
+  margin-inline-start: -64px;
+  inline-size: 3em;
+  block-size: auto;
 }
 
 .repository.file.editor .commit-form-wrapper .commit-form {
   position: relative;
   padding: 15px;
-  margin-bottom: 10px;
+  margin-block-end: 10px;
   border: 1px solid var(--color-secondary);
   background: var(--color-box-body);
   border-radius: var(--border-radius);
@@ -537,26 +527,26 @@ citation-information .tab:not(.active) {
 
 .repository.file.editor .commit-form-wrapper .commit-form::before,
 .repository.file.editor .commit-form-wrapper .commit-form::after {
-  right: 100%;
-  top: 20px;
+  inset-inline-end: 100%;
+  inset-block-start: 20px;
   border: solid transparent;
   content: " ";
-  height: 0;
-  width: 0;
+  block-size: 0;
+  inline-size: 0;
   position: absolute;
   pointer-events: none;
 }
 
 .repository.file.editor .commit-form-wrapper .commit-form::before {
-  border-right-color: var(--color-secondary);
+  border-inline-end-color: var(--color-secondary);
   border-width: 9px;
-  margin-top: -9px;
+  margin-block-start: -9px;
 }
 
 .repository.file.editor .commit-form-wrapper .commit-form::after {
-  border-right-color: var(--color-box-body);
+  border-inline-end-color: var(--color-box-body);
   border-width: 8px;
-  margin-top: -8px;
+  margin-block-start: -8px;
 }
 
 .repository.file.editor .commit-form-wrapper .commit-form .quick-pull-choice .branch-name {
@@ -571,56 +561,56 @@ citation-information .tab:not(.active) {
 
 .repository.file.editor .commit-form-wrapper .commit-form .quick-pull-choice .new-branch-name-input {
   position: relative;
-  margin-left: 25px;
+  margin-inline-start: 25px;
 }
 
 .repository.file.editor .commit-form-wrapper .commit-form .quick-pull-choice .new-branch-name-input input {
-  width: 240px !important;
-  padding-left: 26px !important;
+  inline-size: 240px !important;
+  padding-inline-start: 26px !important;
 }
 
 .repository.file.editor .commit-form-wrapper .commit-form .quick-pull-choice .octicon-git-branch {
   position: absolute;
-  top: 9px;
-  left: 10px;
+  inset-block-start: 9px;
+  inset-inline-start: 10px;
   color: var(--color-grey);
 }
 
 .repository.options #interval {
-  width: 100px !important;
-  min-width: 100px;
+  inline-size: 100px !important;
+  min-inline-size: 100px;
 }
 
 .repository.new.issue .comment.form .comment .avatar {
-  width: 3em;
+  inline-size: 3em;
 }
 
 .repository.new.issue .comment.form .content {
-  margin-left: 4em;
+  margin-inline-start: 4em;
 }
 
 .repository.new.issue .comment.form .content::before,
 .repository.new.issue .comment.form .content::after {
-  right: 100%;
-  top: 20px;
+  inset-inline-end: 100%;
+  inset-block-start: 20px;
   border: solid transparent;
   content: " ";
-  height: 0;
-  width: 0;
+  block-size: 0;
+  inline-size: 0;
   position: absolute;
   pointer-events: none;
 }
 
 .repository.new.issue .comment.form .content::before {
-  border-right-color: var(--color-secondary);
+  border-inline-end-color: var(--color-secondary);
   border-width: 9px;
-  margin-top: -9px;
+  margin-block-start: -9px;
 }
 
 .repository.new.issue .comment.form .content::after {
-  border-right-color: var(--color-box-body);
+  border-inline-end-color: var(--color-box-body);
   border-width: 8px;
-  margin-top: -8px;
+  margin-block-start: -8px;
 }
 
 .repository.new.issue .comment.form .content .markup {
@@ -632,9 +622,9 @@ citation-information .tab:not(.active) {
 }
 
 .issue-title-header {
-  width: 100%;
-  padding-bottom: 4px;
-  margin-bottom: 1rem;
+  inline-size: 100%;
+  padding-block-end: 4px;
+  margin-block-end: 1rem;
 }
 
 .issue-title-meta {
@@ -652,15 +642,15 @@ citation-information .tab:not(.active) {
     flex-direction: column;
   }
   .issue-title .button-row {
-    width: 100%;
-    margin-top: .5rem;
+    inline-size: 100%;
+    margin-block-start: .5rem;
     justify-content: space-between;
   }
   .comment.form .issue-content-left .avatar {
     display: none;
   }
   .comment.form .issue-content-left .content {
-    margin-left: 0 !important;
+    margin-inline-start: 0 !important;
   }
   .comment.form .issue-content-left .content::before,
   .comment.form .issue-content-left .content::after,
@@ -670,7 +660,7 @@ citation-information .tab:not(.active) {
   }
 
   .repository.view.issue .issue-title.edit-active h1 {
-    padding-right: 0;
+    padding-inline-end: 0;
   }
 }
 
@@ -678,18 +668,18 @@ citation-information .tab:not(.active) {
   display: flex;
   align-items: center;
   gap: 0.5em;
-  margin-bottom: 8px;
-  min-height: var(--repo-header-issue-min-height);
+  margin-block-end: 8px;
+  min-block-size: var(--repo-header-issue-min-height);
 }
 
 .repository.view.issue .issue-title h1 {
   flex: 1;
-  width: 100%;
+  inline-size: 100%;
   font-weight: var(--font-weight-normal);
   font-size: 32px;
   line-height: 40px;
   margin: 0;
-  padding-right: 0.5rem;
+  padding-inline-end: 0.5rem;
 }
 
 .repository.view.issue .issue-title .ui.input {
@@ -706,7 +696,7 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .issue-title .label {
-  margin-right: 10px;
+  margin-inline-end: 10px;
 }
 
 .issue-state-label {
@@ -719,7 +709,7 @@ citation-information .tab:not(.active) {
 }
 
 .issue-state-label .svg {
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 .repository.view.issue .pull-desc code {
@@ -733,43 +723,41 @@ citation-information .tab:not(.active) {
 .repository.view.issue .pull-desc a[data-clipboard-text] svg {
   vertical-align: middle;
   position: relative;
-  top: -2px;
-  right: 1px;
+  inset-block-start: -2px;
+  inset-inline-end: 1px;
 }
 
 .repository.view.issue .pull.tabs.container {
-  width: 100%;
-  max-width: 100%;
+  inline-size: 100%;
+  max-inline-size: 100%;
 }
 
 .repository.view.issue .pull.tabular.menu {
-  margin-bottom: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  margin-block-end: 0;
+  overflow-inline: auto;
+  overflow-block: hidden;
 }
 
 .repository.view.issue .pull.tabular.menu .svg {
-  margin-right: 5px;
+  margin-inline-end: 5px;
 }
 
 .repository.view.issue .merge.box .branch-update.grid .row {
-  padding-bottom: 1rem;
+  padding-block-end: 1rem;
 }
 
 .repository.view.issue .merge.box .branch-update.grid .row .icon {
-  margin-top: 1.1rem;
+  margin-block-start: 1.1rem;
 }
 
 .repository.view.issue .comment-list:not(.prevent-before-timeline)::before {
   display: block;
   content: "";
   position: absolute;
-  margin-top: 12px;
-  margin-bottom: 14px;
-  top: 0;
-  bottom: 0;
-  left: 96px;
-  width: 2px;
+  margin-block: 12px 14px;
+  inset-block: 0;
+  inset-inline-start: 96px;
+  inline-size: 2px;
   background-color: var(--color-timeline);
   z-index: -1;
 }
@@ -777,20 +765,18 @@ citation-information .tab:not(.active) {
 .repository.view.issue .comment-list .timeline {
   position: relative;
   display: block;
-  margin-left: 40px;
-  padding-left: 16px;
+  margin-inline-start: 40px;
+  padding-inline-start: 16px;
 }
 
 .repository.view.issue .comment-list .timeline::before { /* ciara */
   display: block;
   content: "";
   position: absolute;
-  margin-top: 12px;
-  margin-bottom: 14px;
-  top: 0;
-  bottom: 0;
-  left: 30px;
-  width: 2px;
+  margin-block: 12px 14px;
+  inset-block: 0;
+  inset-inline-start: 30px;
+  inline-size: 2px;
   background-color: var(--color-timeline);
   z-index: -1;
 }
@@ -801,22 +787,21 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .comment-list .timeline-item-group .timeline-item {
-  padding-top: 8px;
-  padding-bottom: 8px;
+  padding-block: 8px;
 }
 
 .repository.view.issue .comment-list .timeline-avatar-offset {
-  margin-top: 48px;
+  margin-block-start: 48px;
 }
 
 .repository.view.issue .comment-list .timeline-item {
-  margin-left: 16px;
+  margin-inline-start: 16px;
   position: relative;
 }
 
 .repository.view.issue .comment-list .timeline-item .timeline-avatar {
   position: absolute;
-  left: -68px;
+  inset-inline-start: -68px;
 }
 
 /* Don't show the mobile oriented avatar ".inline-timeline-avatar" on desktop. Desktop uses the avatar with class ".timeline-avatar" */
@@ -825,11 +810,11 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .comment-list .timeline-item:first-child:not(.commit) {
-  padding-top: 0 !important;
+  padding-block-start: 0 !important;
 }
 
 .repository.view.issue .comment-list .timeline-item:last-child:not(.commit) {
-  padding-bottom: 0 !important;
+  padding-block-end: 0 !important;
 }
 
 .repository.view.issue .comment-list .timeline-item .badge.badge-commit {
@@ -838,31 +823,30 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .comment-list .timeline-item .badge {
-  width: 34px;
-  height: 34px;
+  inline-size: 34px;
+  block-size: 34px;
   background-color: var(--color-timeline);
   border-radius: var(--border-radius-full);
   display: flex;
-  float: left;
-  margin-left: -33px;
-  margin-right: 8px;
+  float: inline-start;
+  margin-inline: -33px 8px;
   color: var(--color-text);
   align-items: center;
   justify-content: center;
 }
 
 .repository.view.issue .comment-list .timeline-item .badge .svg {
-  width: 22px;
-  height: 22px;
+  inline-size: 22px;
+  block-size: 22px;
   padding: 3px;
 }
 
 .repository.view.issue .comment-list .timeline-item .badge .svg.octicon-comment {
-  margin-top: 2px;
+  margin-block-start: 2px;
 }
 
 .repository.view.issue .comment-list .timeline-item.comment > .content {
-  margin-left: -16px;
+  margin-inline-start: -16px;
 }
 
 .repository.view.issue .comment-list .timeline-item.event > .text {
@@ -871,25 +855,25 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .comment-list .timeline-item.commits-list {
-  padding-left: 15px;
-  padding-top: 0;
+  padding-inline-start: 15px;
+  padding-block-start: 0;
 }
 
 .repository.view.issue .comment-list .timeline-item.commits-list .ui.avatar,
 .repository.view.issue .comment-list .timeline-item.event .ui.avatar {
-  margin-right: 0.25em;
+  margin-inline-end: 0.25em;
 }
 
 .repository.view.issue .comment-list .timeline-item .aggregated-actions .badge {
-  width: 20px;
-  height: 20px;
-  margin-top: 5px;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 5px;
   padding: 12px;
 }
 
 .repository.view.issue .comment-list .timeline-item .aggregated-actions .badge .svg {
-  width: 20px;
-  height: 20px;
+  inline-size: 20px;
+  block-size: 20px;
 }
 
 .singular-commit {
@@ -898,7 +882,7 @@ citation-information .tab:not(.active) {
 }
 
 .singular-commit .badge {
-  height: 30px !important;
+  block-size: 30px !important;
 }
 
 .singular-commit .shabox .sha.label {
@@ -912,7 +896,7 @@ citation-information .tab:not(.active) {
     column-gap: 1rem;
     span.compare {
       /* Same height as .timeline-item .badge for alignment */
-      height: 34px;
+      block-size: 34px;
     }
   }
 }
@@ -926,27 +910,27 @@ citation-information .tab:not(.active) {
 .repository.view.issue .comment-list .timeline-item .compare.label {
   font-size: 1rem;
   border: 1px solid var(--color-light-border);
-  height: fit-content;
+  block-size: fit-content;
 }
 
 @media (max-width: 767.98px) {
   .repository.view.issue .comment-list .timeline-item .ui.segments {
-    margin-left: -2rem;
+    margin-inline-start: -2rem;
   }
 }
 
 .repository.view.issue .comment-list .ui.comments {
-  max-width: 100%;
+  max-inline-size: 100%;
 }
 
 .repository.view.issue .comment-list .comment > .content > div:first-child {
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
+  border-start-start-radius: 4px;
+  border-start-end-radius: 4px;
 }
 
 .repository.view.issue .comment-list .comment > .content > div:last-child {
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-end-start-radius: 4px;
+  border-end-end-radius: 4px;
 }
 
 .repository.view.issue .comment-list .comment .comment-container {
@@ -968,32 +952,32 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .comment-list .comment .merge-section .divider {
-  margin-left: -1rem;
-  width: calc(100% + 2rem);
+  margin-inline-start: -1rem;
+  inline-size: calc(100% + 2rem);
 }
 
 .repository.view.issue .comment-list .comment .merge-section.no-header::before,
 .repository.view.issue .comment-list .comment .merge-section.no-header::after {
-  right: 100%;
-  top: 20px;
+  inset-inline-end: 100%;
+  inset-block-start: 20px;
   border: solid transparent;
   content: " ";
-  height: 0;
-  width: 0;
+  block-size: 0;
+  inline-size: 0;
   position: absolute;
   pointer-events: none;
 }
 
 .repository.view.issue .comment-list .comment .merge-section.no-header::before {
-  border-right-color: var(--color-secondary);
+  border-inline-end-color: var(--color-secondary);
   border-width: 9px;
-  margin-top: -9px;
+  margin-block-start: -9px;
 }
 
 .repository.view.issue .comment-list .comment .merge-section.no-header::after {
-  border-right-color: var(--color-box-body);
+  border-inline-end-color: var(--color-box-body);
   border-width: 8px;
-  margin-top: -8px;
+  margin-block-start: -8px;
 }
 
 .merge-section-info code {
@@ -1021,11 +1005,11 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .comment-list .comment .ui.form .field .tab.markup {
-  min-height: 5rem;
+  min-block-size: 5rem;
 }
 
 .repository.view.issue .comment-list .comment .edit.buttons {
-  margin-top: 10px;
+  margin-block-start: 10px;
 }
 
 .repository.view.issue .comment-list .code-comment {
@@ -1046,7 +1030,7 @@ citation-information .tab:not(.active) {
 
 .repository.view.issue .comment-list .code-comment .header {
   display: flex;
-  margin-bottom: 0.25rem;
+  margin-block-end: 0.25rem;
   justify-content: space-between;
   align-items: center;
 }
@@ -1060,7 +1044,7 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .comment-list .code-comment .comment-content {
-  margin-left: calc(20px + 0.5rem);
+  margin-inline-start: calc(20px + 0.5rem);
 }
 
 .repository.view.issue .comment-list .code-comment .add-reaction {
@@ -1070,34 +1054,33 @@ citation-information .tab:not(.active) {
 /* emulation of horizontal rule between comments originating from forgejo- themes, commit faab0c670e */
 
 .repository.view.issue .comment-list .code-comment + .code-comment {
-  margin-top: 1rem !important;
-  padding-top: 1rem !important;
-  border-top: 1px solid var(--color-secondary) !important;
+  margin-block-start: 1rem !important;
+  padding-block-start: 1rem !important;
+  border-block-start: 1px solid var(--color-secondary) !important;
 }
 
 @media (max-width: 768px) {
   .repository.view.issue .comment-list .code-comment + .code-comment {
-    margin-top: 0.5rem !important;
-    padding-top: 0.5rem !important;
+    margin-block-start: 0.5rem !important;
+    padding-block-start: 0.5rem !important;
   }
 }
 
 .repository.view.issue .comment-list .comment > .avatar {
-  margin-top: 6px;
+  margin-block-start: 6px;
 }
 
 .repository.view.issue .comment-list .comment > .avatar ~ .content {
-  margin-left: 42px;
+  margin-inline-start: 42px;
 }
 
 .repository.view.issue .comment-list .comment-code-cloud .segment.reactions {
   gap: var(--button-spacing);
   flex-wrap: wrap;
-  width: unset !important;
-  margin-left: calc(20px + 0.5rem) !important;
-  margin-top: 1rem !important;
-  margin-bottom: -1rem !important;
-  border-top: none !important;
+  inline-size: unset !important;
+  margin-inline-start: calc(20px + 0.5rem) !important;
+  margin-block: 1rem -1rem !important;
+  border-block-start: none !important;
   background: transparent !important;
 }
 
@@ -1123,12 +1106,12 @@ citation-information .tab:not(.active) {
 }
 
 .repository.view.issue .comment-list .event {
-  padding-left: 15px;
+  padding-inline-start: 15px;
 }
 
 .repository.view.issue .comment-list .event .detail {
-  margin-top: 4px;
-  margin-left: 15px;
+  margin-block-start: 4px;
+  margin-inline-start: 15px;
 }
 
 .repository.view.issue .comment-list .event .detail .text {
@@ -1157,39 +1140,39 @@ citation-information .tab:not(.active) {
 
 .repository .comment.form .content .form::before,
 .repository .comment.form .content .form::after {
-  right: 100%;
-  top: 20px;
+  inset-inline-end: 100%;
+  inset-block-start: 20px;
   border: solid transparent;
   content: " ";
-  height: 0;
-  width: 0;
+  block-size: 0;
+  inline-size: 0;
   position: absolute;
   pointer-events: none;
 }
 
 .repository .comment.form .content .form::before {
-  border-right-color: var(--color-secondary);
+  border-inline-end-color: var(--color-secondary);
   border-width: 9px;
-  margin-top: -9px;
+  margin-block-start: -9px;
 }
 
 .repository .comment.form .content .form::after {
-  border-right-color: var(--color-box-body);
+  border-inline-end-color: var(--color-box-body);
   border-width: 8px;
-  margin-top: -8px;
+  margin-block-start: -8px;
 }
 
 .repository.new.milestone textarea {
-  height: 200px;
+  block-size: 200px;
 }
 
 .milestone-progress-big {
-  width: min(420px, 96vw);
-  height: 10px;
+  inline-size: min(420px, 96vw);
+  block-size: 10px;
 }
 
 .repository.compare.pull .show-form-container {
-  text-align: left;
+  text-align: start;
 }
 
 .repository .choose.branch {
@@ -1200,8 +1183,8 @@ citation-information .tab:not(.active) {
 }
 
 .repository .choose .compare-separator {
-  width: 100%;
-  margin-top: -1rem;
+  inline-size: 100%;
+  margin-block-start: -1rem;
   text-align: center;
 }
 
@@ -1215,36 +1198,35 @@ citation-information .tab:not(.active) {
   gap: 0.5rem;
   padding: 0 10px;
   border: 1px solid transparent;
-  border-bottom: none;
+  border-block-end: none;
 }
 
 .repository.compare.pull .comment.form .content::before,
 .repository.compare.pull .comment.form .content::after {
-  right: 100%;
-  top: 20px;
+  inset-inline-end: 100%;
+  inset-block-start: 20px;
   border: solid transparent;
   content: " ";
-  height: 0;
-  width: 0;
+  block-size: 0;
+  inline-size: 0;
   position: absolute;
   pointer-events: none;
 }
 
 .repository.compare.pull .comment.form .content::before {
-  border-right-color: var(--color-secondary);
+  border-inline-end-color: var(--color-secondary);
   border-width: 9px;
-  margin-top: -9px;
+  margin-block-start: -9px;
 }
 
 .repository.compare.pull .comment.form .content::after {
-  border-right-color: var(--color-box-body);
+  border-inline-end-color: var(--color-box-body);
   border-width: 8px;
-  margin-top: -8px;
+  margin-block-start: -8px;
 }
 
 .repository.compare.pull .pullrequest-form {
-  margin-top: 16px;
-  margin-bottom: 16px;
+  margin-block: 16px;
 }
 
 .repository.compare.pull .markup {
@@ -1252,7 +1234,7 @@ citation-information .tab:not(.active) {
 }
 
 .repository.compare.pull .title .issue-title {
-  margin-bottom: 0.5rem;
+  margin-block-end: 0.5rem;
 }
 
 .repository.compare.pull .title .issue-title .index {
@@ -1261,14 +1243,14 @@ citation-information .tab:not(.active) {
 
 .repository.branches .commit-divergence .bar-group {
   position: relative;
-  float: left;
-  padding-bottom: 6px;
-  width: 50%;
-  max-width: 90px;
+  float: inline-start;
+  padding-block-end: 6px;
+  inline-size: 50%;
+  max-inline-size: 90px;
 }
 
 .repository.branches .commit-divergence .bar-group:last-child {
-  border-left: 1px solid var(--color-secondary-dark-2);
+  border-inline-start: 1px solid var(--color-secondary-dark-2);
 }
 
 .repository.branches .commit-divergence .count {
@@ -1276,25 +1258,25 @@ citation-information .tab:not(.active) {
 }
 
 .repository.branches .commit-divergence .count.count-ahead {
-  text-align: left;
+  text-align: start;
 }
 
 .repository.branches .commit-divergence .count.count-behind {
-  text-align: right;
+  text-align: end;
 }
 
 .repository.branches .commit-divergence .bar {
-  height: 4px;
+  block-size: 4px;
   position: absolute;
   background-color: var(--color-secondary-dark-2);
 }
 
 .repository.branches .commit-divergence .bar.bar-behind {
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .repository.branches .commit-divergence .bar.bar-ahead {
-  left: 0;
+  inset-inline-start: 0;
 }
 
 .repository.commits .header .search input {
@@ -1306,7 +1288,7 @@ citation-information .tab:not(.active) {
   white-space: nowrap;
 }
 .repository #commits-table thead .sha {
-  width: 200px;
+  inline-size: 200px;
 }
 
 .repository #commits-table thead .shatd {
@@ -1322,11 +1304,11 @@ citation-information .tab:not(.active) {
 }
 
 .repository .data-table {
-  width: 100%;
+  inline-size: 100%;
 }
 
 .repository .data-table tr {
-  border-top: 0;
+  border-block-start: 0;
 }
 
 .repository .data-table td,
@@ -1334,7 +1316,7 @@ citation-information .tab:not(.active) {
   padding: 5px !important;
   overflow: hidden;
   font-size: 12px;
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
   border: 1px solid var(--color-secondary);
 }
@@ -1342,16 +1324,16 @@ citation-information .tab:not(.active) {
 /* the border css competes with .markup where all tables have outer border which would add a double
    border here, remove only the outer borders from this table */
 .repository .data-table tr:first-child :is(td,th) {
-  border-top: none !important;
+  border-block-start: none !important;
 }
 .repository .data-table tr:last-child :is(td,th) {
-  border-bottom: none !important;
+  border-block-end: none !important;
 }
 .repository .data-table tr :is(td,th):first-child {
-  border-left: none !important;
+  border-inline-start: none !important;
 }
 .repository .data-table tr :is(td,th):last-child {
-  border-right: none !important;
+  border-inline-end: none !important;
 }
 
 .repository .data-table td {
@@ -1361,7 +1343,7 @@ citation-information .tab:not(.active) {
 .repository .data-table th {
   font-weight: var(--font-weight-semibold);
   background: var(--color-box-header);
-  border-top: 0;
+  border-block-start: 0;
 }
 
 .repository .data-table td.added,
@@ -1383,19 +1365,19 @@ citation-information .tab:not(.active) {
 }
 
 .repository .data-table tbody.section {
-  border-top: 2px solid var(--color-secondary);
+  border-block-start: 2px solid var(--color-secondary);
 }
 
 .repository .data-table .line-num {
-  width: 1%;
-  min-width: 50px;
+  inline-size: 1%;
+  min-inline-size: 50px;
   font-family: monospace;
   line-height: 20px;
   color: var(--color-text-light-1);
   white-space: nowrap;
   vertical-align: top;
   cursor: pointer;
-  text-align: right;
+  text-align: end;
   background: var(--color-body);
   border: 0;
 }
@@ -1405,11 +1387,11 @@ citation-information .tab:not(.active) {
   justify-content: space-between;
   align-items: center;
   position: sticky;
-  top: 0;
+  inset-block-start: 0;
   z-index: 8;
   padding: 7px 5px;
   margin: 0 -5px; /* negative margin so it covers active file shadow */
-  height: 44px; /* this height should match sticky-2nd-row */
+  block-size: 44px; /* this height should match sticky-2nd-row */
   background: var(--color-body);
 }
 
@@ -1419,8 +1401,7 @@ citation-information .tab:not(.active) {
   }
 }
 .repository .diff-detail-box .diff-detail-stats strong {
-  margin-left: 0.25rem;
-  margin-right: 0.25rem;
+  margin-inline: 0.25rem;
 }
 
 /* Because the translations contain the <strong> we need to style with nth-of-type */
@@ -1451,15 +1432,14 @@ citation-information .tab:not(.active) {
 
 .diff-detail-actions > *,
 .diff-detail-actions .button {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
+  margin-inline: 0 !important;
 }
 
 .repository .diff-detail-box span.status {
   display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 8px;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-end: 8px;
   vertical-align: middle;
 }
 
@@ -1481,15 +1461,15 @@ citation-information .tab:not(.active) {
 
 .repository .diff-detail-box .ui.button {
   padding: 0 1.125em;
-  height: 30px;
+  block-size: 30px;
 }
 
 .repository .diff-box .header:not(.resolved-placeholder) .file {
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .repository .diff-box .header:not(.resolved-placeholder) .file .file-link {
-  max-width: fit-content;
+  max-inline-size: fit-content;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1499,17 +1479,16 @@ citation-information .tab:not(.active) {
 .repository .diff-box .header:not(.resolved-placeholder) .button {
   padding: 0 1.125em;
   flex: 0 0 auto;
-  margin-right: 0;
-  height: 30px;
+  margin-inline-end: 0;
+  block-size: 30px;
 }
 
 .repository .diff-box .resolved-placeholder {
   display: flex;
   align-items: center;
   font-size: 14px !important;
-  height: 36px;
-  padding-top: 0;
-  padding-bottom: 0;
+  block-size: 36px;
+  padding-block: 0;
 }
 
 .repository .diff-box .resolved-placeholder .button {
@@ -1525,9 +1504,9 @@ citation-information .tab:not(.active) {
 }
 
 .repository .diff-file-box .file-body.file-code .lines-num {
-  text-align: right;
-  width: 1%;
-  min-width: 50px;
+  text-align: end;
+  inline-size: 1%;
+  min-inline-size: 50px;
 }
 
 .repository .diff-file-box .file-body.file-code .lines-num span.fold {
@@ -1537,7 +1516,7 @@ citation-information .tab:not(.active) {
 
 .repository .diff-file-box .code-diff td {
   padding: 0 0 0 10px !important;
-  border-top: 0;
+  border-block-start: 0;
 }
 
 .repository .diff-file-box .code-diff .lines-num {
@@ -1565,48 +1544,47 @@ citation-information .tab:not(.active) {
 
 .repository .diff-file-box .code-diff tbody tr [data-line-num]::before {
   content: attr(data-line-num);
-  text-align: right;
+  text-align: end;
 }
 
 .repository .diff-file-box .code-diff tbody tr .lines-type-marker {
-  width: 10px;
-  min-width: 10px;
+  inline-size: 10px;
+  min-inline-size: 10px;
 }
 
 .repository .diff-file-box .code-diff tbody tr [data-type-marker]::before {
   content: attr(data-type-marker);
-  text-align: right;
+  text-align: end;
   display: inline-block;
 }
 
 .repository .diff-file-box .code-diff-split .tag-code .lines-code code.code-inner {
-  padding-left: 10px !important;
+  padding-inline-start: 10px !important;
 }
 
 .repository .diff-file-box .code-diff-split table,
 .repository .diff-file-box .code-diff-split tbody {
-  width: 100%;
+  inline-size: 100%;
 }
 
 .repository .diff-file-box.file-content {
-  clear: right;
+  clear: inline-end;
 }
 
 .repository .diff-file-box.file-content .image-diff img {
-  max-width: 100%;
+  max-inline-size: 100%;
   padding: 0;
   border-radius: 0;
 }
 
 .repository .diff-file-box .ui.bottom.attached.table.segment {
-  padding-top: 5px;
-  padding-bottom: 5px;
+  padding-block: 5px;
 }
 
 .diff-file-box {
   border: 1px solid transparent;
   border-radius: var(--border-radius);
-  scroll-margin-top: 47px; /* match .repository .diff-detail-box */
+  scroll-margin-block-start: 47px; /* match .repository .diff-detail-box */
 }
 
 .file.editor .diff-file-box {
@@ -1621,13 +1599,12 @@ citation-information .tab:not(.active) {
 .diff-file-box .ui.attached.header,
 .diff-file-box .ui.attached.table {
   margin: 0; /* remove fomantic negative margins */
-  width: initial; /* remove fomantic over 100% width */
-  max-width: initial; /* remove fomantic over 100% width */
+  inline-size: initial; /* remove fomantic over 100% width */
+  max-inline-size: initial; /* remove fomantic over 100% width */
 }
 
 .repository .repo-search-result {
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-block: 10px;
 }
 
 .repository .repo-search-result .lines-num a {
@@ -1665,8 +1642,7 @@ details.repo-search-result summary::marker {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 40px;
-  padding-bottom: 40px;
+  padding-block: 40px;
 }
 
 .repository.packages .file-size {
@@ -1683,7 +1659,7 @@ details.repo-search-result summary::marker {
 /* if the element is for a checkbox, then it should have a padding-left to align to the checkbox's text */
 .repository.settings.branches .branch-protection .ui.checkbox .help,
 .repository.settings.branches .branch-protection .checkbox-sub-item {
-  padding-left: 26px;
+  padding-inline-start: 26px;
 }
 
 .repository.settings.branches .branch-protection .status-check-matched-mark {
@@ -1692,13 +1668,13 @@ details.repo-search-result summary::marker {
 }
 
 .repository .ui.attached.isSigned.isWarning {
-  border-left: 1px solid var(--color-error-border);
-  border-right: 1px solid var(--color-error-border);
+  border-inline-start: 1px solid var(--color-error-border);
+  border-inline-end: 1px solid var(--color-error-border);
 }
 
 .repository .ui.attached.isSigned.isWarning.top,
 .repository .ui.attached.isSigned.isWarning.message {
-  border-top: 1px solid var(--color-error-border);
+  border-block-start: 1px solid var(--color-error-border);
 }
 
 .repository .ui.attached.isSigned.isWarning.message {
@@ -1713,17 +1689,17 @@ details.repo-search-result summary::marker {
 
 .repository .ui.attached.isSigned.isWarning:last-child,
 .repository .ui.attached.isSigned.isWarning.bottom {
-  border-bottom: 1px solid var(--color-error-border);
+  border-block-end: 1px solid var(--color-error-border);
 }
 
 .repository .ui.attached.isSigned.isVerified {
-  border-left: 1px solid var(--color-success-border);
-  border-right: 1px solid var(--color-success-border);
+  border-inline-start: 1px solid var(--color-success-border);
+  border-inline-end: 1px solid var(--color-success-border);
 }
 
 .repository .ui.attached.isSigned.isVerified.top,
 .repository .ui.attached.isSigned.isVerified.message {
-  border-top: 1px solid var(--color-success-border);
+  border-block-start: 1px solid var(--color-success-border);
 }
 
 .repository .ui.attached.isSigned.isVerified.message {
@@ -1738,20 +1714,20 @@ details.repo-search-result summary::marker {
 
 .repository .ui.attached.isSigned.isVerified:last-child,
 .repository .ui.attached.isSigned.isVerified.bottom {
-  border-bottom: 1px solid var(--color-success-border);
+  border-block-end: 1px solid var(--color-success-border);
 }
 
 .repository .ui.attached.isSigned.isVerifiedUntrusted,
 .repository .ui.attached.isSigned.isVerifiedUnmatched {
-  border-left: 1px solid var(--color-warning-border);
-  border-right: 1px solid var(--color-warning-border);
+  border-inline-start: 1px solid var(--color-warning-border);
+  border-inline-end: 1px solid var(--color-warning-border);
 }
 
 .repository .ui.attached.isSigned.isVerifiedUntrusted.top,
 .repository .ui.attached.isSigned.isVerifiedUnmatched.top,
 .repository .ui.attached.isSigned.isVerifiedUntrusted.message,
 .repository .ui.attached.isSigned.isVerifiedUnmatched.message {
-  border-top: 1px solid var(--color-warning-border);
+  border-block-start: 1px solid var(--color-warning-border);
 }
 
 .repository .ui.attached.isSigned.isVerifiedUntrusted.message,
@@ -1770,14 +1746,13 @@ details.repo-search-result summary::marker {
 .repository .ui.attached.isSigned.isVerifiedUnmatched:last-child,
 .repository .ui.attached.isSigned.isVerifiedUntrusted.bottom,
 .repository .ui.attached.isSigned.isVerifiedUnmatched.bottom {
-  border-bottom: 1px solid var(--color-warning-border);
+  border-block-end: 1px solid var(--color-warning-border);
 }
 
 .repository .segment.reactions.dropdown .menu,
 .repository .select-reaction.dropdown .menu {
-  right: 0 !important;
-  left: auto !important;
-  min-width: 170px;
+  inset-inline: auto 0 !important;
+  min-inline-size: 170px;
 }
 
 .repository .segment.reactions.dropdown .menu > .header,
@@ -1787,12 +1762,12 @@ details.repo-search-result summary::marker {
 
 .repository .segment.reactions.dropdown .menu > .item,
 .repository .select-reaction.dropdown .menu > .item {
-  float: left;
+  float: inline-start;
   margin: 4px;
   font-size: 20px;
-  width: 34px;
-  height: 34px;
-  min-height: 0 !important;
+  inline-size: 34px;
+  block-size: 34px;
+  min-block-size: 0 !important;
   border-radius: var(--border-radius);
   display: flex !important;
   align-items: center;
@@ -1803,20 +1778,20 @@ details.repo-search-result summary::marker {
   padding: 0;
   display: flex;
   border: none !important;
-  border-top: 1px solid var(--color-secondary) !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  border-block-start: 1px solid var(--color-secondary) !important;
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
   margin: 0 !important;
   border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 
 .repository .segment.reactions .ui.label {
-  max-height: 40px;
+  max-block-size: 40px;
   padding: 8px 16px !important;
   display: flex !important;
   align-items: center;
   border: 0;
-  border-right: 1px solid;
+  border-inline-end: 1px solid;
   border-radius: 0;
   margin: 0;
   font-size: 12px;
@@ -1826,7 +1801,7 @@ details.repo-search-result summary::marker {
 }
 
 .repository .segment.reactions .ui.label:first-of-type {
-  border-bottom-left-radius: 3px;
+  border-end-start-radius: 3px;
 }
 
 .repository .segment.reactions .ui.label.disabled {
@@ -1845,7 +1820,7 @@ details.repo-search-result summary::marker {
 }
 
 .repository .segment.reactions .reaction-count {
-  margin-left: 0.5rem;
+  margin-inline-start: 0.5rem;
 }
 
 .repository .segment.reactions .select-reaction {
@@ -1895,7 +1870,7 @@ details.repo-search-result summary::marker {
 
 .repository .repository-summary .item {
   flex: 1;
-  height: 30px;
+  block-size: 30px;
   line-height: var(--line-height-default);
   display: flex;
   align-items: center;
@@ -1912,11 +1887,11 @@ details.repo-search-result summary::marker {
 
 #search-user-box .results .result .image {
   order: 0;
-  margin-right: 12px;
-  width: 2em;
-  height: 2em;
-  min-width: 2em;
-  min-height: 2em;
+  margin-inline-end: 12px;
+  inline-size: 2em;
+  block-size: 2em;
+  min-inline-size: 2em;
+  min-block-size: 2em;
 }
 
 #search-user-box .results .result .content {
@@ -1924,15 +1899,15 @@ details.repo-search-result summary::marker {
 }
 
 .ui.menu .item > img:not(.ui) {
-  width: auto;
+  inline-size: auto;
 }
 
 .page.buttons {
-  padding-top: 15px;
+  padding-block-start: 15px;
 }
 
 .commit-header-row {
-  min-height: 50px !important;
+  min-block-size: 50px !important;
 }
 
 .signature-row {
@@ -1970,7 +1945,7 @@ details.repo-search-result summary::marker {
 }
 
 .settings .list > .item:not(:first-child) {
-  border-top: 1px solid var(--color-secondary);
+  border-block-start: 1px solid var(--color-secondary);
   padding: 1rem;
   margin: 16px -1rem -1rem;
 }
@@ -1986,7 +1961,7 @@ details.repo-search-result summary::marker {
 }
 
 .settings .list > .item .info {
-  margin-top: 10px;
+  margin-block-start: 10px;
 }
 
 .settings .list > .item .info .tab.segment {
@@ -2005,7 +1980,7 @@ details.repo-search-result summary::marker {
 }
 
 .comment:target .header::before {
-  border-right-color: var(--color-primary) !important;
+  border-inline-end-color: var(--color-primary) !important;
   filter: drop-shadow(-3px 0 0 var(--color-primary-alpha-30)) !important;
 }
 
@@ -2023,12 +1998,12 @@ details.repo-search-result summary::marker {
 .comment-header {
   border: none !important;
   background: var(--color-box-header);
-  border-bottom: 1px solid var(--color-secondary) !important;
+  border-block-end: 1px solid var(--color-secondary) !important;
   font-weight: var(--font-weight-normal) !important;
   margin: 0 !important;
   position: relative;
   color: var(--color-text);
-  min-height: 41px;
+  min-block-size: 41px;
   background-color: var(--color-box-header);
   display: flex;
   justify-content: space-between;
@@ -2041,26 +2016,26 @@ details.repo-search-result summary::marker {
 
 .comment-header::before,
 .comment-header::after {
-  right: 100%;
-  top: 20px;
+  inset-inline-end: 100%;
+  inset-block-start: 20px;
   border: solid transparent;
   content: " ";
-  height: 0;
-  width: 0;
+  block-size: 0;
+  inline-size: 0;
   position: absolute;
   pointer-events: none;
 }
 
 .comment-header::before {
-  border-right-color: var(--color-secondary);
+  border-inline-end-color: var(--color-secondary);
   border-width: 9px;
-  margin-top: -9px;
+  margin-block-start: -9px;
 }
 
 .comment-header::after {
-  border-right-color: var(--color-box-header);
+  border-inline-end-color: var(--color-box-header);
   border-width: 8px;
-  margin-top: -8px;
+  margin-block-start: -8px;
 }
 
 .comment-header.arrow-top::before,
@@ -2069,13 +2044,13 @@ details.repo-search-result summary::marker {
 }
 
 .comment-header.arrow-top::before {
-  top: -9px;
-  left: 6px;
+  inset-block-start: -9px;
+  inset-inline-start: 6px;
 }
 
 .comment-header.arrow-top::after {
-  top: -8px;
-  left: 7px;
+  inset-block-start: -8px;
+  inset-inline-start: 7px;
 }
 
 .comment-header-right.actions a:not(.label) {
@@ -2098,15 +2073,15 @@ details.repo-search-result summary::marker {
 .comment-body {
   background: var(--color-box-body);
   border: none !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
   margin: 0 !important;
   padding: 1em;
 }
 
 .stats-table {
   display: table;
-  width: 100%;
+  inline-size: 100%;
   margin: 6px 0;
   border-spacing: 2px;
 }
@@ -2116,17 +2091,17 @@ details.repo-search-result summary::marker {
 }
 
 .stats-table .table-cell.tiny {
-  height: 8px;
+  block-size: 8px;
 }
 
 .stats-table .table-cell:first-child {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px;
 }
 
 .stats-table .table-cell:last-child {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
 }
 
 .labels-list {
@@ -2138,7 +2113,7 @@ details.repo-search-result summary::marker {
 
 .labels-list .label {
   padding: 0 6px;
-  min-height: 20px;
+  min-block-size: 20px;
   line-height: 1.3; /* there is a `font-size: 1.25em` for inside emoji, so here the line-height needs to be larger slightly */
 }
 
@@ -2150,15 +2125,15 @@ details.repo-search-result summary::marker {
 }
 
 .ui.label.scope-left {
-  border-bottom-right-radius: 0;
-  border-top-right-radius: 0;
-  margin-right: 0;
+  border-end-end-radius: 0;
+  border-start-end-radius: 0;
+  margin-inline-end: 0;
 }
 
 .ui.label.scope-right {
-  border-bottom-left-radius: 0;
-  border-top-left-radius: 0;
-  margin-left: 0;
+  border-end-start-radius: 0;
+  border-start-start-radius: 0;
+  margin-inline-start: 0;
 }
 
 .archived-label {
@@ -2176,11 +2151,11 @@ details.repo-search-result summary::marker {
 
 .repo-button-row .button {
   padding: 6px 10px !important;
-  height: 30px;
+  block-size: 30px;
 }
 
 .repo-button-row .button.dropdown:not(.icon) {
-  padding-right: 22px !important; /* normal buttons have !important paddings, so we need to override it for dropdown (Add File) icons */
+  padding-inline-end: 22px !important; /* normal buttons have !important paddings, so we need to override it for dropdown (Add File) icons */
 }
 
 .repo-button-row .button strong {
@@ -2189,7 +2164,7 @@ details.repo-search-result summary::marker {
 }
 
 .repo-button-row input {
-  height: 30px;
+  block-size: 30px;
 }
 
 tbody.commit-list {
@@ -2200,13 +2175,13 @@ tbody.commit-list {
 .author-wrapper {
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
+  max-inline-size: 100%;
   display: inline-block;
   vertical-align: middle;
 }
 
 .author-wrapper {
-  max-width: 180px;
+  max-inline-size: 180px;
   align-self: center;
   white-space: nowrap;
 }
@@ -2224,28 +2199,28 @@ tbody.commit-list {
 
 @media (max-width: 767.98px) {
   tr.commit-list {
-    width: 100%;
+    inline-size: 100%;
   }
   .author-wrapper {
-    max-width: 80px;
+    max-inline-size: 80px;
   }
 }
 
 @media (min-width: 768px) and (max-width: 991.98px) {
   tr.commit-list {
-    width: 723px;
+    inline-size: 723px;
   }
 }
 
 @media (min-width: 992px) and (max-width: 1200px) {
   tr.commit-list {
-    width: 933px;
+    inline-size: 933px;
   }
 }
 
 @media (min-width: 1201px) {
   tr.commit-list {
-    width: 1127px;
+    inline-size: 1127px;
   }
 }
 
@@ -2257,14 +2232,14 @@ tbody.commit-list {
 }
 
 .git-notes.top {
-  text-align: left;
+  text-align: start;
 }
 
 .comment-diff-data {
   background: var(--color-code-bg);
-  min-height: 12em;
-  max-height: calc(100vh - 10.5rem);
-  overflow-y: auto;
+  min-block-size: 12em;
+  max-block-size: calc(100vh - 10.5rem);
+  overflow-block: auto;
   tab-size: 4;
 }
 
@@ -2278,7 +2253,7 @@ tbody.commit-list {
 
 .content-history-detail-dialog .header .avatar {
   position: relative;
-  top: -2px;
+  inset-block-start: -2px;
 }
 
 .repo-topics {
@@ -2295,24 +2270,24 @@ tbody.commit-list {
 }
 
 .repo-topics .repo-topic:last-of-type {
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
 }
 
 #new-dependency-drop-list.ui.selection.dropdown {
-  min-width: 0;
-  width: 100%;
+  min-inline-size: 0;
+  inline-size: 100%;
   border-radius: var(--border-radius) 0 0 var(--border-radius);
-  border-right: 0;
+  border-inline-end: 0;
   white-space: nowrap;
 }
 
 #new-dependency-drop-list .text {
-  width: 100%;
+  inline-size: 100%;
   overflow: hidden;
 }
 
 .tag-code {
-  height: 28px;
+  block-size: 28px;
 }
 
 .tag-code,
@@ -2330,7 +2305,7 @@ tbody.commit-list {
 }
 
 .resolved-placeholder + .comment-code-cloud {
-  padding-top: 0 !important;
+  padding-block-start: 0 !important;
 }
 
 .blob-excerpt {
@@ -2338,21 +2313,21 @@ tbody.commit-list {
 }
 
 .issue-keyword {
-  border-bottom: 1px dotted var(--color-text-light-3) !important;
+  border-block-end: 1px dotted var(--color-text-light-3) !important;
 }
 
 .issue-keyword:hover {
-  border-bottom: none !important;
+  border-block-end: none !important;
 }
 
 .file-header {
   align-items: center;
   display: flex;
   justify-content: space-between;
-  overflow-x: auto;
+  overflow-inline: auto;
   padding: 6px 12px !important;
   font-size: 13px !important;
-  min-height: 46px;
+  min-block-size: 46px;
 }
 
 .file-info {
@@ -2363,13 +2338,13 @@ tbody.commit-list {
 .file-info-entry {
   display: flex;
   align-items: center;
-  width: max-content;
+  inline-size: max-content;
 }
 
 .file-info-entry + .file-info-entry {
-  border-left: 1px solid currentcolor;
-  margin-left: 8px;
-  padding-left: 8px;
+  border-inline-start: 1px solid currentcolor;
+  margin-inline-start: 8px;
+  padding-inline-start: 8px;
 }
 
 #diff-container {
@@ -2387,11 +2362,11 @@ tbody.commit-list {
 
 #diff-commit-header + h4,
 #diff-commit-header + #diff-file-boxes {
-  margin-top: 8px;
+  margin-block-start: 8px;
 }
 
 #diff-file-boxes {
-  max-width: 100%;
+  max-inline-size: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -2399,18 +2374,18 @@ tbody.commit-list {
 
 #diff-file-tree {
   flex: 0 0 20%;
-  max-width: 380px;
+  max-inline-size: 380px;
   line-height: inherit;
   position: sticky;
-  padding-top: 0;
-  top: 47px;
-  max-height: calc(100vh - 47px);
-  height: 100%;
-  overflow-y: auto;
+  padding-block-start: 0;
+  inset-block-start: 47px;
+  max-block-size: calc(100vh - 47px);
+  block-size: 100%;
+  overflow-block: auto;
 }
 
 .ui.message.unicode-escape-prompt {
-  margin-bottom: 0;
+  margin-block-end: 0;
   border-radius: 0;
   display: flex;
   flex-direction: column;
@@ -2418,8 +2393,8 @@ tbody.commit-list {
 
 /* fomantic's last-child selector does not work with hidden last child */
 .ui.buttons .unescape-button {
-  border-top-right-radius: 0.28571429rem;
-  border-bottom-right-radius: 0.28571429rem;
+  border-start-end-radius: 0.28571429rem;
+  border-end-end-radius: 0.28571429rem;
 }
 
 .webhook-info {
@@ -2434,7 +2409,7 @@ tbody.commit-list {
 }
 
 .title_wip_desc {
-  margin-top: 1em;
+  margin-block-start: 1em;
 }
 
 .sidebar-item-link {
@@ -2457,34 +2432,33 @@ tbody.commit-list {
 
 .ui.attached.header.diff-file-header.sticky-2nd-row {
   position: sticky;
-  top: 44px; /* match .repository .diff-detail-box */
+  inset-block-start: 44px; /* match .repository .diff-detail-box */
   z-index: 7;
 }
 
 .diff-file-name {
   flex: auto;
-  min-width: 100px;
+  min-inline-size: 100px;
 }
 
 .diff-file-name .ui.label {
-  margin-left: 0 !important;
+  margin-inline-start: 0 !important;
 }
 
 .diff-stats-bar {
   display: inline-block;
   background-color: var(--color-red);
-  height: 12px;
-  width: 44px;
+  block-size: 12px;
+  inline-size: 44px;
 }
 
 .diff-stats-bar .diff-stats-add-bar {
   background-color: var(--color-green);
-  height: 100%;
+  block-size: 100%;
 }
 
 .ui.form .right .ui.button {
-  margin-left: 0.25em;
-  margin-right: 0;
+  margin-inline: 0.25em 0;
 }
 
 .removed-code {
@@ -2532,7 +2506,7 @@ tbody.commit-list {
 
 .code-diff-split tbody tr td:nth-child(5),
 .code-diff-split tbody tr td.add-comment-right {
-  border-left: 1px solid var(--color-secondary);
+  border-inline-start: 1px solid var(--color-secondary);
 }
 
 .commits-table .commits-table-right form {
@@ -2548,14 +2522,13 @@ tbody.commit-list {
   .repository.file.list #repo-files-table .commit-list {
     align-items: center;
     display: flex !important;
-    padding-top: 4px;
-    padding-bottom: 4px;
+    padding-block: 4px;
   }
   .repository.file.list #repo-files-table .entry td.age,
   .repository.file.list #repo-files-table .commit-list td.age,
   .repository.file.list #repo-files-table .entry th.age,
   .repository.file.list #repo-files-table .commit-list th.age {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .repository.file.list #repo-files-table .entry td.message,
   .repository.file.list #repo-files-table .commit-list td.message,
@@ -2565,19 +2538,18 @@ tbody.commit-list {
   }
   .repository.view.issue .comment-list .timeline,
   .repository.view.issue .comment-list .timeline-item {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   .repository.view.issue .comment-list .timeline::before {
-    left: 14px;
+    inset-inline-start: 14px;
   }
   .repository.view.issue .comment-list .timeline .inline-timeline-avatar {
     display: flex;
-    margin-bottom: auto;
-    margin-left: 6px;
-    margin-right: 2px;
+    margin-block-end: auto;
+    margin-inline: 6px 2px;
   }
   .repository.view.issue .comment-list .timeline .comment-header {
-    padding-left: 4px;
+    padding-inline-start: 4px;
   }
   .repository.view.issue .comment-list .timeline .comment-header::before,
   .repository.view.issue .comment-list .timeline .comment-header::after {
@@ -2590,9 +2562,9 @@ tbody.commit-list {
     display: none;
   }
   .commit-header-row .ui.horizontal.list {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 2px;
+    inline-size: 100%;
+    overflow-inline: auto;
+    margin-block-start: 2px;
   }
   .commit-header-row .ui.horizontal.list .item {
     align-items: center;
@@ -2603,7 +2575,7 @@ tbody.commit-list {
   }
   .commit-header h3 {
     flex-basis: auto !important;
-    margin-bottom: 0.5rem !important;
+    margin-block-end: 0.5rem !important;
   }
   .commits-table {
     flex-direction: column;
@@ -2621,7 +2593,7 @@ tbody.commit-list {
     order: 2; /* the "search" button */
   }
   .commit-table {
-    overflow-x: auto;
+    overflow-inline: auto;
   }
   .commit-table td.sha,
   .commit-table th.sha {
@@ -2634,24 +2606,24 @@ tbody.commit-list {
     flex-wrap: wrap;
   }
   .comment-header .comment-header-right {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 
 .branch-dropdown-button {
-  max-width: 340px;
+  max-inline-size: 340px;
   vertical-align: bottom !important;
 }
 
 @media (min-width: 768px) and (max-width: 991.98px) {
   .branch-dropdown-button {
-    max-width: 185px;
+    max-inline-size: 185px;
   }
 }
 
 @media (max-width: 767.98px) {
   .branch-dropdown-button {
-    max-width: 165px;
+    max-inline-size: 165px;
   }
 }
 
@@ -2659,19 +2631,19 @@ tbody.commit-list {
   /* reset the default ".ui.attached.header" styles, to use the outer border */
   border: none !important;
   /* add a bottom border to make sure there is always a divider between the header and list when the list is scrolling */
-  border-bottom: 1px solid var(--color-secondary) !important;
+  border-block-end: 1px solid var(--color-secondary) !important;
   /* use negative margin to avoid the newly added border conflict with the list's top border */
   margin: 0 0 -1px !important;
 }
 
 .commit-status-list {
-  max-height: 240px; /* fit exactly 6 items, commit-status-item.height * 6 */
-  overflow-x: hidden;
+  max-block-size: 240px; /* fit exactly 6 items, commit-status-item.height * 6 */
+  overflow-inline: hidden;
   transition: max-height .2s;
 }
 
 .commit-status-item {
-  height: 40px;
+  block-size: 40px;
   padding: 0 10px;
   display: flex;
   gap: 8px;
@@ -2679,7 +2651,7 @@ tbody.commit-list {
 }
 
 .commit-status-item + .commit-status-item {
-  border-top: 1px solid var(--color-secondary);
+  border-block-start: 1px solid var(--color-secondary);
 }
 
 .commit-status-item .commit-status {
@@ -2699,7 +2671,7 @@ tbody.commit-list {
 }
 
 .commit-status-item .status-details > span {
-  padding-right: 0.5em; /* To avoid scrollbar occlusion */
+  padding-inline-end: 0.5em; /* To avoid scrollbar occlusion */
 }
 
 .search-fullname {
@@ -2710,7 +2682,7 @@ tbody.commit-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-bottom: 8px;
+  margin-block-end: 8px;
 }
 
 @media (max-width: 767.98px) {
@@ -2720,13 +2692,13 @@ tbody.commit-list {
 }
 
 #cherry-pick-modal .scrolling.menu {
-  max-height: 200px;
+  max-block-size: 200px;
 }
 
 /* Branch tag selector - TODO: Merge this into the same selector on repo page */
 .repository .issue-content .issue-content-right  .ui.grid .column.row {
   padding: 10px;
-  padding-bottom: 0;
+  padding-block-end: 0;
 }
 .repository .issue-content .issue-content-right  .ui.grid .column.muted {
   padding: 0;
@@ -2734,23 +2706,23 @@ tbody.commit-list {
 .repository .issue-content .issue-content-right  .ui.grid .column.muted .text {
   display: inline-block;
   padding: 10px;
-  width: 100%;
+  inline-size: 100%;
   text-align: center;
   border: 1px solid transparent;
-  border-bottom: none;
+  border-block-end: none;
 }
 .repository .issue-content .issue-content-right .ui.grid .column.muted .text.black {
   border-color: var(--color-secondary);
   background: var(--color-menu);
-  border-top-left-radius: var(--border-radius);
-  border-top-right-radius: var(--border-radius);
+  border-start-start-radius: var(--border-radius);
+  border-start-end-radius: var(--border-radius);
 }
 .repository .issue-content .issue-content-right .ui.dropdown  .scrolling.menu {
-  border-top: none;
+  border-block-start: none;
 }
 .repository .issue-content .issue-content-right .branch-tag-divider {
-  margin-top: -1px;
-  border-top: 1px solid var(--color-secondary);
+  margin-block-start: -1px;
+  border-block-start: 1px solid var(--color-secondary);
 }
 #issue-info-popup .emoji {
   font-size: inherit;
@@ -2758,5 +2730,5 @@ tbody.commit-list {
 }
 
 #repo-activity-top-authors-chart {
-  height: 150px; /* Pre-allocate the height that will be taken up by the chart, to avoid the container 'jumping'. */
+  block-size: 150px; /* Pre-allocate the height that will be taken up by the chart, to avoid the container 'jumping'. */
 }

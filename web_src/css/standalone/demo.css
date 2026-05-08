@@ -7,7 +7,7 @@
 }
 
 .button-sample-groups .sample-group .ui.button {
-  margin-bottom: 5px;
+  margin-block-end: 5px;
 }
 
 h1, h2 {

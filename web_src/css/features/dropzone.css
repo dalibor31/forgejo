@@ -4,7 +4,7 @@
   box-shadow: none;
   padding: 0;
   border-radius: var(--border-radius-medium);
-  min-height: 0;
+  min-block-size: 0;
 }
 
 .ui .field .dropzone .dz-message {
@@ -20,7 +20,7 @@
 }
 
 .dropzone .dz-error-message {
-  top: 145px !important;
+  inset-block-start: 145px !important;
 }
 
 .dropzone .dz-image {
@@ -31,8 +31,8 @@
 }
 
 .dropzone .dz-image img {
-  max-width: 100% !important;
-  max-height: 100% !important;
+  max-inline-size: 100% !important;
+  max-block-size: 100% !important;
   object-fit: contain !important;
 }
 
@@ -42,10 +42,10 @@
 }
 
 .dropzone-attachments .thumbnails img {
-  height: 120px !important;
-  width: 120px !important;
+  block-size: 120px !important;
+  inline-size: 120px !important;
   object-fit: contain !important;
-  margin-bottom: 0 !important;
+  margin-block-end: 0 !important;
 }
 
 .dropzone .dz-preview:hover .dz-image img {
@@ -55,5 +55,5 @@
 .ui .field .dropzone .dz-preview .dz-progress {
   /* by default the progress-bar is vertically centered (top: 50%), it's better to put it after the "details (size, filename)",
   then the layout from top to bottom is: size, filename, progress */
-  top: 7em;
+  inset-block-start: 7em;
 }

@@ -5,7 +5,7 @@
   display: inline-flex;
   align-items: center;
   gap: .25rem;
-  min-width: 0;
+  min-inline-size: 0;
   vertical-align: middle;
   line-height: 1;
   background: var(--color-label-bg);
@@ -19,10 +19,10 @@
 }
 
 .ui.label:first-child {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 .ui.label:last-child {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 a.ui.label {
@@ -39,17 +39,17 @@ a.ui.label {
 }
 
 .ui.label > img {
-  width: auto;
+  inline-size: auto;
   vertical-align: middle;
-  height: 2.1666em;
+  block-size: 2.1666em;
 }
 
 .ui.label > .color-icon {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .ui.label > .icon {
-  width: auto;
+  inline-size: auto;
   margin: 0 0.75em 0 0;
 }
 
@@ -57,7 +57,7 @@ a.ui.label {
   display: inline-block;
   vertical-align: top;
   font-weight: var(--font-weight-medium);
-  margin-left: 1em;
+  margin-inline-start: 1em;
   opacity: 0.8;
 }
 .ui.label > .detail .icon {
@@ -85,7 +85,7 @@ a.ui.label {
 }
 
 .ui.header > .ui.label {
-  margin-top: -0.29165em;
+  margin-block-start: -0.29165em;
 }
 
 a.ui.label:hover {
@@ -270,13 +270,13 @@ a.ui.ui.ui.basic.grey.label:hover {
 .ui.horizontal.label {
   margin: 0 0.5em 0 0;
   padding: 0.4em 0.833em;
-  min-width: 3em;
+  min-inline-size: 3em;
   text-align: center;
 }
 
 .ui.circular.label {
-  min-width: 2em;
-  min-height: 2em;
+  min-inline-size: 2em;
+  min-block-size: 2em;
   padding: 0.5em !important;
   line-height: 1;
   text-align: center;

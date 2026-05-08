@@ -235,14 +235,14 @@ export default {
 }
 
 .job-step-summary .step-summary-duration {
-  margin-left: 16px;
+  margin-inline-start: 16px;
 }
 
 .job-step-summary.selected {
   color: var(--color-console-fg);
   background-color: var(--color-console-active-bg);
   position: sticky;
-  top: 60px;
+  inset-block-start: 60px;
 }
 
 .job-step-logs {
@@ -263,7 +263,7 @@ export default {
   flex: 1;
   word-break: break-all;
   white-space: break-spaces;
-  margin-left: 10px;
+  margin-inline-start: 10px;
   overflow-wrap: anywhere;
   color: var(--color-console-fg);
 }
@@ -274,14 +274,14 @@ export default {
 }
 
 .job-log-line:target {
-  scroll-margin-top: 95px;
+  scroll-margin-block-start: 95px;
 }
 
 /* class names 'log-time-seconds' and 'log-time-stamp' are used in the method toggleTimeDisplay */
 .job-log-line .line-num, .log-time-seconds {
-  width: 48px;
+  inline-size: 48px;
   color: var(--color-text-light-3);
-  text-align: right;
+  text-align: end;
   user-select: none;
 }
 
@@ -291,13 +291,13 @@ export default {
 }
 
 .log-time-seconds {
-  padding-right: 2px;
+  padding-inline-end: 2px;
 }
 
 .job-log-line .log-time,
 .log-time-stamp {
   color: var(--color-text-light-3);
-  margin-left: 10px;
+  margin-inline-start: 10px;
   white-space: nowrap;
 }
 

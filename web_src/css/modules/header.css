@@ -12,20 +12,20 @@
 }
 
 .ui.header:first-child {
-  margin-top: -0.14285714em;
+  margin-block-start: -0.14285714em;
 }
 
 .ui.header:last-child {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 .ui.header .ui.label {
-  margin-left: 0.25rem;
+  margin-inline-start: 0.25rem;
   vertical-align: middle;
 }
 
 .ui.header > .ui.label.compact {
-  margin-top: inherit;
+  margin-block-start: inherit;
 }
 
 .ui.header .sub.header {
@@ -42,18 +42,18 @@
   display: table-cell;
   opacity: 1;
   font-size: 1.5em;
-  padding-top: 0;
+  padding-block-start: 0;
   vertical-align: middle;
 }
 
 .ui.header > i.icon:only-child {
   display: inline-block;
   padding: 0;
-  margin-right: 0.75rem;
+  margin-inline-end: 0.75rem;
 }
 
 .ui.header + p {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 
 h2.ui.header {
@@ -72,14 +72,14 @@ h4.ui.header .sub.header {
 
 .ui.sub.header {
   padding: 0;
-  margin-bottom: 0.14285714rem;
+  margin-block-end: 0.14285714rem;
   font-weight: var(--font-weight-normal);
   font-size: 0.85714286em;
 }
 
 .ui.icon.header svg {
-  width: 3em;
-  height: 3em;
+  inline-size: 3em;
+  block-size: 3em;
   float: none;
   display: block;
   line-height: var(--line-height-default);
@@ -102,7 +102,7 @@ h4.ui.header .sub.header {
 }
 
 .ui.attached:not(.top).header {
-  border-top: none;
+  border-block-start: none;
 }
 
 .ui.top.attached.header {
@@ -120,9 +120,8 @@ h4.ui.header .sub.header {
 /* fix misaligned right buttons on box headers */
 .ui.attached.header > .ui.right {
   position: absolute;
-  right: 0.78571429rem;
-  top: 0;
-  bottom: 0;
+  inset-inline-end: 0.78571429rem;
+  inset-block: 0;
   display: flex;
   align-items: center;
   gap: 0.25em;
@@ -136,26 +135,25 @@ h4.ui.header .sub.header {
 
 /* open dropdown menus to the left in right-attached headers */
 .ui.attached.header > .ui.right .ui.dropdown .menu {
-  right: 0;
-  left: auto;
+  inset-inline: auto 0;
 }
 
 /* if a .top.attached.header is followed by a .segment, add some margin */
 .ui.segments + .ui.top.attached.header,
 .ui.attached.segment + .ui.top.attached.header {
-  margin-top: 1rem;
+  margin-block-start: 1rem;
 }
 
 .ui.dividing.header {
-  border-bottom-color: var(--color-secondary);
+  border-block-end-color: var(--color-secondary);
 }
 
 .ui.dividing.header .sub.header {
-  padding-bottom: 0.21428571rem;
+  padding-block-end: 0.21428571rem;
 }
 
 .ui.dividing.header i.icon {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 .ui.error.header {

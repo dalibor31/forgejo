@@ -3,9 +3,9 @@
 }
 
 .explore .secondary-nav .svg {
-  width: 16px;
+  inline-size: 16px;
   text-align: center;
-  margin-right: 5px;
+  margin-inline-end: 5px;
 }
 
 .ui.repository.branches .info {
@@ -16,7 +16,7 @@
 }
 
 .ui.repository.branches .info .commit-message {
-  max-width: 72em;
+  max-inline-size: 72em;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -27,5 +27,5 @@
 
 /* fix alignment of PR popup in branches table */
 .ui.repository.branches table .ui.popup {
-  text-align: left;
+  text-align: start;
 }

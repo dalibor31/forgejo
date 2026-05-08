@@ -1,5 +1,5 @@
 .home .logo {
-  max-width: 220px;
+  max-inline-size: 220px;
 }
 
 @media (max-width: 767.98px) {
@@ -22,8 +22,8 @@
 
 .home .hero .svg {
   color: var(--color-primary);
-  height: 40px;
-  width: 50px;
+  block-size: 40px;
+  inline-size: 50px;
   vertical-align: bottom;
 }
 
@@ -36,7 +36,7 @@
 }
 
 .home .stackable {
-  padding-top: 30px;
+  padding-block-start: 30px;
 }
 
 .home a {
@@ -47,7 +47,7 @@
   display: flex;
   justify-content: space-between;
   background-color: var(--color-footer);
-  border-top: 1px solid var(--color-secondary);
+  border-block-start: 1px solid var(--color-secondary);
   padding: 8px 20px;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .page-footer .right-links {
-  min-width: 180px; /* make sure the menu dropdown doesn't overflow horizontally when language name is short */
+  min-inline-size: 180px; /* make sure the menu dropdown doesn't overflow horizontally when language name is short */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -68,15 +68,15 @@
 }
 
 .page-footer .right-links > a {
-  border-left: 1px solid var(--color-secondary-dark-1);
-  padding-left: 8px;
-  margin-left: 8px;
+  border-inline-start: 1px solid var(--color-secondary-dark-1);
+  padding-inline-start: 8px;
+  margin-inline-start: 8px;
 }
 
 .page-footer .ui.dropdown.language .menu {
-  max-height: min(500px, calc(100vh - 60px));
-  overflow-y: auto;
-  margin-bottom: 10px;
+  max-block-size: min(500px, calc(100vh - 60px));
+  overflow-block: auto;
+  margin-block-end: 10px;
 }
 
 @media (max-width: 880px) {

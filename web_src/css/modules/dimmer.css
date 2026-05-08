@@ -8,14 +8,14 @@ body:has(> .ui.active.dimmer) {
   background: var(--color-overlay-backdrop);
   display: none;
   flex-direction: column;
-  height: 100%;
+  block-size: 100%;
   position: fixed;
   opacity: 0;
   overflow: hidden auto;
   transform-origin: center center;
   justify-content: center;
   user-select: none;
-  width: 100%;
+  inline-size: 100%;
   will-change: opacity;
   z-index: 1000;
 
@@ -25,6 +25,6 @@ body:has(> .ui.active.dimmer) {
   }
 
   .scrolling {
-    top: 1em;
+    inset-block-start: 1em;
   }
 }

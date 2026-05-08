@@ -6,11 +6,11 @@
 }
 
 .ui.comments:first-child {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 
 .ui.comments:last-child {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 .ui.comments .comment {
@@ -19,13 +19,13 @@
   margin: 0.5em 0 0;
   padding: 0.5em 0 0;
   border: none;
-  border-top: none;
+  border-block-start: none;
   line-height: 1.2;
 }
 
 .ui.comments .comment:first-child {
-  margin-top: 0;
-  padding-top: 0;
+  margin-block-start: 0;
+  padding-block-start: 0;
 }
 
 .ui.comments .comment > .comments {
@@ -35,19 +35,19 @@
 
 .ui.comments .comment > .comments::before {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset-block-start: 0;
+  inset-inline-start: 0;
 }
 
 .ui.comments .comment > .comments .comment {
   border: none;
-  border-top: none;
+  border-block-start: none;
   background: none;
 }
 
 .ui.comments .comment .avatar {
-  float: left;
-  width: 2.5em;
+  float: inline-start;
+  inline-size: 2.5em;
 }
 
 .ui.comments .comment > .content {
@@ -55,7 +55,7 @@
 }
 
 .ui.comments .comment > .avatar ~ .content {
-  margin-left: 3.5em;
+  margin-inline-start: 3.5em;
 }
 
 .ui.comments .comment .author {
@@ -69,7 +69,7 @@
 
 .ui.comments .comment .metadata {
   display: inline-block;
-  margin-left: 0.5em;
+  margin-inline-start: 0.5em;
   font-size: 0.875em;
 }
 
@@ -79,7 +79,7 @@
 }
 
 .ui.comments .comment .metadata > :last-child {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 .ui.comments .comment .text {

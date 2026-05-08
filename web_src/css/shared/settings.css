@@ -22,8 +22,8 @@ details.toggleable-item summary::-webkit-details-marker /* Safari */ {
 details.toggleable-item summary::after {
   transition: transform 0.25s ease;
   content: "";
-  width: 14px;
-  height: 14px;
+  inline-size: 14px;
+  block-size: 14px;
   mask-size: cover;
   -webkit-mask-size: cover;
   mask-image: var(--octicon-chevron-right);

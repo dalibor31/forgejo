@@ -13,8 +13,8 @@ body {
   color: #1f69c0;
   text-decoration: none;
   position: absolute;
-  top: 1rem;
-  right: 1.5rem;
+  inset-block-start: 1rem;
+  inset-inline-end: 1.5rem;
   display: flex;
   align-items: center;
 }
@@ -26,7 +26,7 @@ body {
 .swagger-back-link svg {
   color: inherit;
   fill: currentcolor;
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
 }
 
 @media (prefers-color-scheme: dark) {

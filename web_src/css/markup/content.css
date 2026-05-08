@@ -6,11 +6,11 @@
 }
 
 .markup > *:first-child {
-  margin-top: 0 !important;
+  margin-block-start: 0 !important;
 }
 
 .markup > *:last-child {
-  margin-bottom: 0 !important;
+  margin-block-end: 0 !important;
 }
 
 .markup a:not([href]) {
@@ -23,9 +23,9 @@
 }
 
 .markup .anchor {
-  float: left;
-  padding-right: 4px;
-  margin-left: -20px;
+  float: inline-start;
+  padding-inline-end: 4px;
+  margin-inline-start: -20px;
   color: inherit;
 }
 
@@ -38,7 +38,7 @@
 }
 
 .markup h1 .anchor {
-  margin-top: -2px; /* re-align to center */
+  margin-block-start: -2px; /* re-align to center */
 }
 
 .markup h1 .anchor .svg,
@@ -63,7 +63,7 @@
 .markup h3 .anchor .svg,
 .markup h4 .anchor .svg {
   position: relative;
-  top: -2px;
+  inset-block-start: -2px;
 }
 
 .markup h1,
@@ -72,8 +72,8 @@
 .markup h4,
 .markup h5,
 .markup h6 {
-  margin-top: 24px !important;
-  margin-bottom: 16px;
+  margin-block-start: 24px !important;
+  margin-block-end: 16px;
   font-weight: var(--font-weight-semibold);
   line-height: 1.25;
 }
@@ -94,15 +94,15 @@
 }
 
 .markup h1 {
-  padding-bottom: 0.3em;
+  padding-block-end: 0.3em;
   font-size: 2em;
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .markup h2 {
-  padding-bottom: 0.3em;
+  padding-block-end: 0.3em;
   font-size: 1.5em;
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .markup h3 {
@@ -130,12 +130,11 @@
 .markup dl,
 .markup table,
 .markup pre {
-  margin-top: 0;
-  margin-bottom: 16px;
+  margin-block: 0 16px;
 }
 
 .markup hr {
-  height: 4px;
+  block-size: 4px;
   padding: 0;
   margin: 16px 0;
   background-color: var(--color-secondary);
@@ -144,7 +143,7 @@
 
 .markup ul,
 .markup ol {
-  padding-left: 2em;
+  padding-inline-start: 2em;
 }
 
 .markup ul.no-list,
@@ -158,7 +157,7 @@
 }
 
 .markup .task-list-item p + ul {
-  margin-top: 16px;
+  margin-block-start: 16px;
 }
 
 .markup .task-list-item input[type="checkbox"] {
@@ -167,11 +166,11 @@
 }
 
 .markup ol .task-list-item input[type="checkbox"] {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .markup .task-list-item input[type="checkbox"] + p {
-  margin-left: -0.2em;
+  margin-inline-start: -0.2em;
   display: inline;
 }
 
@@ -180,7 +179,7 @@
 }
 
 .markup .task-list-item + .task-list-item {
-  margin-top: 4px;
+  margin-block-start: 4px;
 }
 
 .markup input[type="checkbox"] {
@@ -191,8 +190,8 @@
   border: 1px solid var(--color-secondary);
   border-radius: var(--border-radius);
   background: var(--color-input-background);
-  height: 14px;
-  width: 14px;
+  block-size: 14px;
+  inline-size: 14px;
   opacity: 1 !important; /* override fomantic on edit preview */
   pointer-events: auto !important; /* override fomantic on edit preview */
   vertical-align: middle !important; /* override fomantic on edit preview */
@@ -232,8 +231,7 @@
 .markup ul ol,
 .markup ol ol,
 .markup ol ul {
-  margin-top: 0;
-  margin-bottom: 0;
+  margin-block: 0;
 }
 
 .markup ol ol,
@@ -242,11 +240,11 @@
 }
 
 .markup li > p {
-  margin-top: 16px;
+  margin-block-start: 16px;
 }
 
 .markup li + li {
-  margin-top: 0.25em;
+  margin-block-start: 0.25em;
 }
 
 .markup dl {
@@ -255,7 +253,7 @@
 
 .markup dl dt {
   padding: 0;
-  margin-top: 16px;
+  margin-block-start: 16px;
   font-size: 1em;
   font-style: italic;
   font-weight: var(--font-weight-semibold);
@@ -263,29 +261,29 @@
 
 .markup dl dd {
   padding: 0 16px;
-  margin-bottom: 16px;
+  margin-block-end: 16px;
 }
 
 .markup blockquote {
-  margin-left: 0;
+  margin-inline-start: 0;
   padding: 0 15px;
   color: var(--color-text-light-2);
-  border-left: 0.25em solid var(--color-secondary);
+  border-inline-start: 0.25em solid var(--color-secondary);
 }
 
 .markup blockquote > :first-child {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 
 .markup blockquote > :last-child {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 .markup table {
   display: block;
-  width: 100%;
-  width: max-content;
-  max-width: 100%;
+  inline-size: 100%;
+  inline-size: max-content;
+  max-inline-size: 100%;
   overflow: auto;
 }
 
@@ -300,7 +298,7 @@
 }
 
 .markup table tr {
-  border-top: 1px solid var(--color-secondary);
+  border-block-start: 1px solid var(--color-secondary);
 }
 
 .markup table tr:nth-child(2n) {
@@ -309,7 +307,7 @@
 
 .markup img,
 .markup video {
-  max-width: 100%;
+  max-inline-size: 100%;
   box-sizing: initial;
 }
 
@@ -328,16 +326,16 @@
 
 .markup img[align="right"],
 .markup video[align="right"] {
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .markup img[align="left"],
 .markup video[align="left"] {
-  padding-right: 28px;
+  padding-inline-end: 28px;
 }
 
 .markup .emoji {
-  max-width: none;
+  max-inline-size: none;
 }
 
 .markup span.frame {
@@ -347,8 +345,8 @@
 
 .markup span.frame > span {
   display: block;
-  float: left;
-  width: auto;
+  float: inline-start;
+  inline-size: auto;
   padding: 7px;
   margin: 13px 0 0;
   overflow: hidden;
@@ -358,7 +356,7 @@
 .markup span.frame span img,
 .markup span.frame span video {
   display: block;
-  float: left;
+  float: inline-start;
 }
 
 .markup span.frame span span {
@@ -397,19 +395,19 @@
   display: block;
   margin: 13px 0 0;
   overflow: hidden;
-  text-align: right;
+  text-align: end;
 }
 
 .markup span.align-right span img,
 .markup span.align-right span video {
   margin: 0;
-  text-align: right;
+  text-align: end;
 }
 
 .markup span.float-left {
   display: block;
-  float: left;
-  margin-right: 13px;
+  float: inline-start;
+  margin-inline-end: 13px;
   overflow: hidden;
 }
 
@@ -419,8 +417,8 @@
 
 .markup span.float-right {
   display: block;
-  float: right;
-  margin-left: 13px;
+  float: inline-end;
+  margin-inline-start: 13px;
   overflow: hidden;
 }
 
@@ -428,7 +426,7 @@
   display: block;
   margin: 13px auto 0;
   overflow: hidden;
-  text-align: right;
+  text-align: end;
 }
 
 .markup code,
@@ -463,7 +461,7 @@
 }
 
 .markup .highlight {
-  margin-bottom: 16px;
+  margin-block-end: 16px;
 }
 
 .markup .highlight pre,
@@ -476,7 +474,7 @@
 }
 
 .markup .highlight pre {
-  margin-bottom: 0;
+  margin-block-end: 0;
   word-break: normal;
 }
 
@@ -508,15 +506,15 @@
 .markup .ui.list .list,
 .markup ol.ui.list ol,
 .markup ul.ui.list ul {
-  padding-left: 2em;
+  padding-inline-start: 2em;
 }
 
 .file-revisions-btn {
   display: block;
-  float: left;
-  margin-bottom: 2px !important;
+  float: inline-start;
+  margin-block-end: 2px !important;
   padding: 11px !important;
-  margin-right: 10px !important;
+  margin-inline-end: 10px !important;
 }
 
 .file-revisions-btn i {
@@ -528,8 +526,8 @@
 .markup-render {
   display: block;
   border: none;
-  width: 100%;
-  height: var(--height-loading); /* actual height is set in JS after loading */
+  inline-size: 100%;
+  block-size: var(--height-loading); /* actual height is set in JS after loading */
   overflow: hidden;
   color-scheme: normal; /* match the value inside the iframe to allow it to become transparent */
 }
@@ -537,21 +535,21 @@
 .markup-block-error {
   display: block !important; /* override fomantic .ui.form .error.message {display: none} */
   border: none !important;
-  margin-bottom: 0 !important;
-  border-bottom-left-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
+  margin-block-end: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
   box-shadow: none !important;
   font-size: 85% !important;
   white-space: pre-wrap !important;
   padding: 0.5rem 1rem !important;
-  text-align: left !important;
+  text-align: start !important;
 }
 
 .markup-block-error + pre {
-  border-top: none !important;
-  margin-top: 0 !important;
-  border-top-left-radius: 0 !important;
-  border-top-right-radius: 0 !important;
+  border-block-start: none !important;
+  margin-block-start: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
 }
 
 .file-view.markup {

@@ -4,7 +4,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-block-start: 1rem;
 }
 
 .issue-list-toolbar-left {
@@ -18,11 +18,11 @@
 }
 
 .issue-list-new.button {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 .list-header-issues {
-  min-height: var(--repo-header-issue-min-height);
+  min-block-size: var(--repo-header-issue-min-height);
 }
 
 @media (max-width: 767.98px) {
@@ -31,7 +31,7 @@
   }
   .issue-list-new {
     order: 1;
-    margin-left: auto !important;
+    margin-inline-start: auto !important;
   }
   .issue-list-search {
     order: 2 !important;
@@ -44,8 +44,8 @@
    **/
   .issue-list-toolbar-right .filter.menu {
     flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow-inline: auto;
+    overflow-block: hidden;
   }
 
   /* The following few CSS was created with care and built with the information
@@ -65,7 +65,7 @@
   */
   .issue-list-toolbar-right {
     position: relative;
-    width: 100%;
+    inline-size: 100%;
   }
 }
 
@@ -83,15 +83,15 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 200px;
+  max-inline-size: 200px;
   display: inline-block;
   vertical-align: top;
 }
 
 #issue-list .issue-meta .checklist progress {
-  margin-left: 2px;
-  width: 80px;
-  height: 6px;
+  margin-inline-start: 2px;
+  inline-size: 80px;
+  block-size: 6px;
   display: inline-block;
 }
 
@@ -104,9 +104,9 @@
 }
 
 .archived-label-filter {
-  margin-left: 10px;
+  margin-inline-start: 10px;
   font-size: 12px;
   display: flex !important;
-  margin-bottom: 8px;
-  min-width: fit-content;
+  margin-block-end: 8px;
+  min-inline-size: fit-content;
 }

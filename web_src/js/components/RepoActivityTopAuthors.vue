@@ -169,7 +169,7 @@ export default {
 </script>
 <template>
   <div>
-    <div class="activity-bar-graph" ref="style" style="width: 0; height: 0;"/>
+    <div class="activity-bar-graph" ref="style" style="inline-size: 0; block-size: 0;"/>
     <Bar height="150px" :data="graphPoints()" :options="getOptions()"/>
   </div>
 </template>

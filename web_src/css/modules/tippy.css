@@ -16,7 +16,7 @@
 }
 
 [data-tippy-root] {
-  max-width: calc(100vw - 32px);
+  max-inline-size: calc(100vw - 32px);
 }
 
 .tippy-box {
@@ -122,48 +122,48 @@
 }
 
 .tippy-box[data-placement^="top"] > .tippy-svg-arrow {
-  bottom: 0;
+  inset-block-end: 0;
 }
 
 .tippy-box[data-placement^="top"] > .tippy-svg-arrow::after,
 .tippy-box[data-placement^="top"] > .tippy-svg-arrow > svg {
-  top: 16px;
+  inset-block-start: 16px;
   transform: rotate(180deg);
 }
 
 .tippy-box[data-placement^="bottom"] > .tippy-svg-arrow {
-  top: 0;
+  inset-block-start: 0;
 }
 
 .tippy-box[data-placement^="bottom"] > .tippy-svg-arrow > svg {
-  bottom: 16px;
+  inset-block-end: 16px;
 }
 
 .tippy-box[data-placement^="left"] > .tippy-svg-arrow {
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .tippy-box[data-placement^="left"] > .tippy-svg-arrow::after,
 .tippy-box[data-placement^="left"] > .tippy-svg-arrow > svg {
   transform: rotate(90deg);
-  top: calc(50% - 3px);
-  left: 11px;
+  inset-block-start: calc(50% - 3px);
+  inset-inline-start: 11px;
 }
 
 .tippy-box[data-placement^="right"] > .tippy-svg-arrow {
-  left: 0;
+  inset-inline-start: 0;
 }
 
 .tippy-box[data-placement^="right"] > .tippy-svg-arrow::after,
 .tippy-box[data-placement^="right"] > .tippy-svg-arrow > svg {
   transform: rotate(-90deg);
-  top: calc(50% - 3px);
-  right: 11px;
+  inset-block-start: calc(50% - 3px);
+  inset-inline-end: 11px;
 }
 
 .tippy-svg-arrow {
-  width: 16px;
-  height: 16px;
+  inline-size: 16px;
+  block-size: 16px;
   text-align: initial;
 }
 

@@ -3,7 +3,7 @@
 }
 
 .repository.wiki .wiki-pages-list .wiki-git-entry {
-  margin-left: 10px;
+  margin-inline-start: 10px;
   display: none;
 }
 
@@ -16,11 +16,11 @@
 }
 
 .repository.wiki .markup[data-tab-panel="markdown-previewer"] {
-  min-height: 340px; /* This height matches the markdown editor's height */
+  min-block-size: 340px; /* This height matches the markdown editor's height */
 }
 
 .repository.wiki .ui.message.unicode-escape-prompt {
-  margin-bottom: 0.5em;
+  margin-block-end: 0.5em;
 }
 
 .repository.wiki .wiki-content-parts .markup {
@@ -28,20 +28,20 @@
   border: 1px solid var(--color-secondary);
   border-radius: var(--border-radius);
   padding: 1em;
-  margin-top: 1em;
+  margin-block-start: 1em;
   font-size: 1em;
 }
 
 .repository.wiki .wiki-content-main.with-sidebar {
-  float: left;
-  width: 80%;
-  max-width: calc(100% - 150px - 1em); /* match the min-width of .wiki-content-sidebar */
+  float: inline-start;
+  inline-size: 80%;
+  max-inline-size: calc(100% - 150px - 1em); /* match the min-width of .wiki-content-sidebar */
 }
 
 .repository.wiki .wiki-content-sidebar {
-  float: right;
-  width: calc(20% - 1em);
-  min-width: 150px;
+  float: inline-end;
+  inline-size: calc(20% - 1em);
+  min-inline-size: 150px;
 }
 
 .repository.wiki .wiki-content-sidebar .ui.message.unicode-escape-prompt p {
@@ -49,7 +49,7 @@
 }
 
 .repository.wiki .wiki-content-footer {
-  margin-top: 1em;
+  margin-block-start: 1em;
 }
 
 .repository.wiki .wiki-content-toc ul {
@@ -59,19 +59,19 @@
 }
 
 .repository.wiki .wiki-content-toc ul ul {
-  border-left:  1px var(--color-secondary);
-  border-left-style: dashed;
+  border-inline-start:  1px var(--color-secondary);
+  border-inline-start-style: dashed;
 }
 
 @media (max-width: 767.98px) {
   .repository.wiki .clone-panel #repo-clone-url {
-    width: 160px;
+    inline-size: 160px;
   }
   .repository.wiki .wiki-content-main.with-sidebar,
   .repository.wiki .wiki-content-sidebar {
     float: none;
-    width: 100%;
-    min-width: unset;
-    max-width: unset;
+    inline-size: 100%;
+    min-inline-size: unset;
+    max-inline-size: unset;
   }
 }

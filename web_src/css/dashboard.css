@@ -1,7 +1,7 @@
 .dashboard.feeds .context.user.menu,
 .dashboard.issues .context.user.menu {
   z-index: 101;
-  min-width: 200px;
+  min-inline-size: 200px;
 }
 
 .dashboard.feeds .context.user.menu .ui.header,
@@ -12,12 +12,12 @@
 
 .dashboard.feeds .filter.menu,
 .dashboard.issues .filter.menu {
-  width: initial;
+  inline-size: initial;
 }
 
 .dashboard.feeds .filter.menu .item,
 .dashboard.issues .filter.menu .item {
-  text-align: left;
+  text-align: start;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -25,34 +25,33 @@
 
 .dashboard.feeds .filter.menu .item .text.truncate,
 .dashboard.issues .filter.menu .item .text.truncate {
-  width: 75%;
+  inline-size: 75%;
 }
 
 /* Sort */
 .dashboard.feeds .filter.menu .jump.item,
 .dashboard.issues .filter.menu .jump.item {
   margin: 1px;
-  padding-right: 0;
+  padding-inline-end: 0;
 }
 
 .dashboard.feeds .filter.menu .menu,
 .dashboard.issues .filter.menu .menu {
-  max-height: 300px;
-  overflow-x: auto;
-  right: 0 !important;
-  left: auto !important;
+  max-block-size: 300px;
+  overflow-inline: auto;
+  inset-inline: auto 0 !important;
 }
 
 @media (max-width: 767.98px) {
   .dashboard.feeds .filter.menu,
   .dashboard.issues .filter.menu {
-    width: 100%;
+    inline-size: 100%;
   }
 }
 
 .dashboard .dashboard-repos,
 .dashboard .dashboard-orgs {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 .dashboard .secondary-nav {
@@ -64,15 +63,15 @@
 }
 
 .dashboard .secondary-nav .right.menu div.item {
-  padding-left: 0.5rem;
+  padding-inline-start: 0.5rem;
 }
 
 .dashboard .secondary-nav .org-visibility .label {
-  margin-left: 5px;
+  margin-inline-start: 5px;
 }
 
 .dashboard .secondary-nav .ui.dropdown {
-  max-width: 100%;
+  max-inline-size: 100%;
 }
 
 .dashboard .help {

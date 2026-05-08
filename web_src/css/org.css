@@ -1,5 +1,5 @@
 .organization .head .ui.header .ui.right {
-  margin-top: 5px;
+  margin-block-start: 5px;
 }
 
 .organization.new.org form {
@@ -12,31 +12,31 @@
 
 @media (min-width: 768px) {
   .organization.new.org form {
-    width: 800px !important;
+    inline-size: 800px !important;
   }
   .organization.new.org form .header {
-    padding-left: 280px !important;
+    padding-inline-start: 280px !important;
   }
   .organization.new.org form .inline.field > label {
-    text-align: right;
-    width: 250px !important;
+    text-align: end;
+    inline-size: 250px !important;
     word-wrap: break-word;
   }
   .organization.new.org form .help {
-    margin-left: 265px !important;
+    margin-inline-start: 265px !important;
   }
   .organization.new.org form .optional .title {
-    margin-left: 250px !important;
+    margin-inline-start: 250px !important;
   }
   .organization.new.org form .inline.field > input,
   .organization.new.org form .inline.field > textarea {
-    width: 50%;
+    inline-size: 50%;
   }
 }
 
 @media (max-width: 767.98px) {
   .organization.new.org form .optional .title {
-    margin-left: 15px;
+    margin-inline-start: 15px;
   }
   .organization.new.org form .inline.field > label {
     display: block;
@@ -44,7 +44,7 @@
 }
 
 .organization.new.org form .header {
-  padding-left: 0 !important;
+  padding-inline-start: 0 !important;
   text-align: center;
 }
 
@@ -67,18 +67,18 @@
 @media (max-width: 767.98px) {
   .page-content.organization #org-info .org-header {
     flex-direction: column;
-    margin-bottom: 1rem;
+    margin-block-end: 1rem;
   }
   .page-content.organization #org-info .org-title {
     flex-wrap: wrap;
-    width: 100%;
-    margin-bottom: 0.5rem;
+    inline-size: 100%;
+    margin-block-end: 0.5rem;
   }
 }
 
 .page-content.organization #org-info .desc {
   font-size: 16px;
-  margin-bottom: 10px;
+  margin-block-end: 10px;
 }
 
 .page-content.organization #org-info .meta {
@@ -89,7 +89,7 @@
 }
 
 .page-content.organization .ui.top.header .ui.right {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 
 .page-content.organization.members .list {
@@ -138,7 +138,7 @@
     }
 
     .link-action, .delete-button {
-      width: 100%;
+      inline-size: 100%;
       margin: 0;
     }
   }
@@ -149,30 +149,30 @@
 }
 
 .page-content.organization .members .ui.avatar {
-  width: 48px;
-  height: 48px;
-  margin-right: 5px;
-  margin-bottom: 5px;
+  inline-size: 48px;
+  block-size: 48px;
+  margin-inline-end: 5px;
+  margin-block-end: 5px;
 }
 
 .organization.invite #invite-box {
   margin: 50px auto auto;
-  width: 500px !important;
+  inline-size: 500px !important;
 }
 
 .organization.invite #invite-box #search-user-box input {
-  margin-left: 0;
-  width: 300px;
+  margin-inline-start: 0;
+  inline-size: 300px;
 }
 
 .organization.invite #invite-box .ui.button {
-  margin-left: 5px;
-  margin-top: -3px;
+  margin-inline-start: 5px;
+  margin-block-start: -3px;
 }
 
 .organization.invite .ui.avatar {
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 .organization.teams .detail .item {
@@ -180,7 +180,7 @@
 }
 
 .organization.teams .detail .item:not(:last-child) {
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .organization.teams .repositories .item,
@@ -190,7 +190,7 @@
 
 .organization.teams .repositories .item:not(:last-child),
 .organization.teams .members .item:not(:last-child) {
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .organization.teams .repositories .item .button,
@@ -204,6 +204,6 @@
 }
 
 #add-member-modal .team-list {
-  max-height: 300px;
-  overflow-y: auto;
+  max-block-size: 300px;
+  overflow-block: auto;
 }

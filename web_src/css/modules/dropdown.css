@@ -57,8 +57,8 @@ details.dropdown > summary {
 .no-js details.dropdown[open] > summary::before {
   z-index: 1;
   position: fixed;
-  width: 100vw;
-  height: 100vh;
+  inline-size: 100vw;
+  block-size: 100vh;
   inset: 0;
   background: 0 0;
   content: "";
@@ -78,16 +78,16 @@ details.dropdown > .content > ul > li:focus-within > :is(a, button) {
 details.dropdown > .content {
   z-index: 99;
   position: absolute;
-  min-width: max-content;
+  min-inline-size: max-content;
   border-radius: var(--border-radius);
   background: var(--color-body);
   box-shadow: var(--dropdown-box-shadow);
   border: 1px solid var(--color-secondary);
-  margin-top: 0.5rem;
+  margin-block-start: 0.5rem;
 
   /* ToDo: upstream to base.css, remove from normalize.css */
   hr {
-    height: 1px;
+    block-size: 1px;
     margin-block: 0.25rem;
     background-color: var(--color-secondary);
   }
@@ -114,13 +114,13 @@ details.dropdown > .content > ul {
 
 /* General styling of list items */
 details.dropdown > .content > ul > li {
-  width: 100%;
+  inline-size: 100%;
 
   > :is(a, button) {
-    min-height: var(--dropdown-item-min-height);
+    min-block-size: var(--dropdown-item-min-height);
     padding-block: 0;
 
-    width: 100%;
+    inline-size: 100%;
     padding-inline: var(--dropdown-padding-inline);
     display: flex;
     gap: 0.75rem;
@@ -157,7 +157,7 @@ details.dropdown > .content > .header {
 
 /* Decrease bottom padding if an <hr> follows, which adds it's own vertical padding */
 details.dropdown > .content > .header:has(+ hr) {
-  padding-bottom: 0.25rem;
+  padding-block-end: 0.25rem;
 }
 
 /* dir-auto option - switch the direction at a width point where most of layout changes occur */

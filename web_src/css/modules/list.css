@@ -9,13 +9,13 @@
 }
 
 .ui.list:first-child {
-  margin-top: 0;
-  padding-top: 0;
+  margin-block-start: 0;
+  padding-block-start: 0;
 }
 
 .ui.list:last-child {
-  margin-bottom: 0;
-  padding-bottom: 0;
+  margin-block-end: 0;
+  padding-block-end: 0;
 }
 
 .ui.list > .item,
@@ -30,7 +30,7 @@
 .ui.list > .item::after {
   content: "";
   display: block;
-  height: 0;
+  block-size: 0;
   clear: both;
   visibility: hidden;
 }
@@ -48,16 +48,16 @@
 .ui.list .list > .item > i.icon,
 .ui.list > .item > i.icon {
   display: table-cell;
-  min-width: 1.55em;
-  padding-top: 0;
+  min-inline-size: 1.55em;
+  padding-block-start: 0;
   transition: color 0.1s ease;
-  padding-right: 0.28571429em;
+  padding-inline-end: 0.28571429em;
   vertical-align: top;
 }
 .ui.list .list > .item > i.icon:only-child,
 .ui.list > .item > i.icon:only-child {
   display: inline-block;
-  min-width: auto;
+  min-inline-size: auto;
   vertical-align: top;
 }
 
@@ -69,7 +69,7 @@
 }
 .ui.list .list > .item > .image:not(:only-child):not(img),
 .ui.list > .item > .image:not(:only-child):not(img) {
-  padding-right: 0.5em;
+  padding-inline-end: 0.5em;
 }
 .ui.list .list > .item > .image img,
 .ui.list > .item > .image img {
@@ -91,19 +91,19 @@
 .ui.list > .item > .image + .content,
 .ui.list > .item > i.icon + .content {
   display: table-cell;
-  width: 100%;
+  inline-size: 100%;
   padding: 0 0 0 0.5em;
   vertical-align: top;
 }
 .ui.list .list > .item > img.image + .content,
 .ui.list > .item > img.image + .content {
   display: inline-block;
-  width: auto;
+  inline-size: auto;
 }
 .ui.list .list > .item > .content > .list,
 .ui.list > .item > .content > .list {
-  margin-left: 0;
-  padding-left: 0;
+  margin-inline-start: 0;
+  padding-inline-start: 0;
 }
 
 .ui.list .list > .item .header,
@@ -128,7 +128,7 @@
 
 .ui.list .list > .item [class*="right floated"],
 .ui.list > .item [class*="right floated"] {
-  float: right;
+  float: inline-end;
   margin: 0 0 0 1em;
 }
 
@@ -148,11 +148,11 @@
 }
 .ui.menu .ui.list .list > .item:first-child,
 .ui.menu .ui.list > .item:first-child {
-  padding-top: 0;
+  padding-block-start: 0;
 }
 .ui.menu .ui.list .list > .item:last-child,
 .ui.menu .ui.list > .item:last-child {
-  padding-bottom: 0;
+  padding-block-end: 0;
 }
 
 .ui.list .list > .disabled.item,
@@ -169,25 +169,25 @@
 }
 
 .ui.divided.list > .item {
-  border-top: 1px solid var(--color-secondary);
+  border-block-start: 1px solid var(--color-secondary);
 }
 .ui.divided.list .list > .item {
-  border-top: none;
+  border-block-start: none;
 }
 .ui.divided.list .item .list > .item {
-  border-top: none;
+  border-block-start: none;
 }
 .ui.divided.list .list > .item:first-child,
 .ui.divided.list > .item:first-child {
-  border-top: none;
+  border-block-start: none;
 }
 .ui.divided.list .list > .item:first-child {
-  border-top-width: 1px;
+  border-block-start-width: 1px;
 }
 
 .ui.relaxed.list > .item:not(:first-child) {
-  padding-top: 0.42857143em;
+  padding-block-start: 0.42857143em;
 }
 .ui.relaxed.list > .item:not(:last-child) {
-  padding-bottom: 0.42857143em;
+  padding-block-end: 0.42857143em;
 }

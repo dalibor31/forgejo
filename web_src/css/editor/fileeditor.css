@@ -7,9 +7,9 @@
 }
 
 .repository.file.editor .tab[data-tab="write"] .CodeMirror {
-  border-left: 0;
-  border-right: 0;
-  border-bottom: 0;
+  border-inline-start: 0;
+  border-inline-end: 0;
+  border-block-end: 0;
 }
 
 .repo-editor-header {
@@ -36,8 +36,8 @@
 }
 
 .editor-toolbar i.separator {
-  border-left: none;
-  border-right-color: var(--color-secondary);
+  border-inline-start: none;
+  border-inline-end-color: var(--color-secondary);
 }
 
 .editor-toolbar button:hover {
@@ -80,6 +80,6 @@
 }
 
 .edit-diff > div > .ui.table {
-  border-top: none !important;
-  border-bottom: none !important;
+  border-block-start: none !important;
+  border-block-end: none !important;
 }

@@ -8,7 +8,7 @@
   overflow-wrap: anywhere;
 }
 
-.console img { max-width: 100%; }
+.console img { max-inline-size: 100%; }
 
 .console a {
   color: inherit;

@@ -2,12 +2,12 @@
   display: block;
   font-weight: var(--font-weight-semibold);
   font-size: 1.3rem;
-  margin-top: -0.2rem;
+  margin-block-start: -0.2rem;
   line-height: 1.3rem;
 }
 
 .user.profile .ui.card .profile-avatar-name {
-  border-top: none;
+  border-block-start: none;
   text-align: center;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .user.profile .ui.card .extra.content > ul > li:not(:last-child) {
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .user.profile .ui.card .actions {
@@ -44,7 +44,7 @@
   align-items: center;
   display: flex;
   justify-content: center;
-  width: 100%;
+  inline-size: 100%;
 }
 
 .user.profile .ui.card #profile-avatar {
@@ -53,29 +53,28 @@
 }
 
 .user.profile .ui.card #profile-avatar img {
-  max-width: 100%;
-  height: auto;
+  max-inline-size: 100%;
+  block-size: auto;
 }
 
 @media (max-width: 767.98px) {
   .user.profile .ui.card #profile-avatar img {
-    width: 30vw;
+    inline-size: 30vw;
   }
 }
 
 @media (max-width: 767.98px) {
   .user.profile .ui.card {
-    width: 100%;
+    inline-size: 100%;
   }
 }
 
 .user.link-account:not(.icon) {
-  padding-top: 15px;
-  padding-bottom: 5px;
+  padding-block: 15px 5px;
 }
 
 .user.settings .iconFloat {
-  float: left;
+  float: inline-start;
 }
 
 .user-orgs {
@@ -87,9 +86,9 @@
 
 .user-orgs > li {
   display: flex;
-  border-bottom: 0 !important;
+  border-block-end: 0 !important;
   padding: 3px !important;
-  max-width: 60px;
+  max-inline-size: 60px;
 }
 
 .user-badges {
@@ -127,7 +126,7 @@
 
 .notifications-buttons {
   display: none;
-  min-width: 74px;
+  min-inline-size: 74px;
 }
 
 .notifications-updated {

@@ -167,6 +167,6 @@ export default {
 </template>
 <style scoped>
 .main-graph {
-  height: 440px;
+  block-size: 440px;
 }
 </style>

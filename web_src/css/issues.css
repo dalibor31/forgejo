@@ -9,9 +9,9 @@
 .menu .item:has(> .label-filter-item) .label-exclude-item-btn {
   opacity: 0;
   position: absolute;
-  right: 0;
-  height: 100%;
-  width: 40px;
+  inset-inline-end: 0;
+  block-size: 100%;
+  inline-size: 40px;
   background: none;
   color: var(--color-secondary-dark-5);
 
@@ -31,16 +31,16 @@
 }
 
 .ui.menu .ui.dropdown .menu > .item:has(> .label-filter-item) {
-  max-width: 288px;
+  max-inline-size: 288px;
 
   @media (any-hover: none) {
-    padding-right: 50px !important;
+    padding-inline-end: 50px !important;
   }
 
   &:hover,
   &.selected,
   &:has(.label-exclude-item-btn.active) {
-    padding-right: 50px !important;
+    padding-inline-end: 50px !important;
 
     .label-exclude-item-btn {
       opacity: 1;
@@ -51,12 +51,12 @@
 .menu:has(> .item[data-selected])
 .item:not([data-selected])
 > .label-filter-item {
-  padding-left: 27px;
+  padding-inline-start: 27px;
 }
 
 .menu .item .label-filter-item {
-  width: 100%;
-  min-width: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
 }
 
 .menu .item .label-filter-item > .label {

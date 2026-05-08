@@ -2,7 +2,7 @@
    unused rules here after refactoring, please remove them. */
 
 .ui.table {
-  width: 100%;
+  inline-size: 100%;
   margin: 1em 0;
   border: 1px solid var(--color-secondary);
   border-radius: 0.28571429rem;
@@ -16,10 +16,10 @@
 }
 
 .ui.table:first-child {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 .ui.table:last-child {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 .ui.table > thead,
 .ui.table > tbody {
@@ -34,11 +34,11 @@
   padding: 6px 5px;
   vertical-align: inherit;
   font-weight: var(--font-weight-normal);
-  border-bottom: 1px solid var(--color-secondary);
-  border-left: none;
+  border-block-end: 1px solid var(--color-secondary);
+  border-inline-start: none;
 }
 .ui.table > thead > tr > th:first-child {
-  border-left: none;
+  border-inline-start: none;
 }
 .ui.table > thead > tr:first-child > th:first-child {
   border-radius: 0.28571429rem 0 0;
@@ -52,7 +52,7 @@
 
 .ui.table > tfoot > tr > th,
 .ui.table > tfoot > tr > td {
-  border-top: 1px solid var(--color-secondary);
+  border-block-start: 1px solid var(--color-secondary);
   background: var(--color-box-body);
   text-align: inherit;
   color: var(--color-text);
@@ -62,7 +62,7 @@
 }
 .ui.table > tfoot > tr > th:first-child,
 .ui.table > tfoot > tr > td:first-child {
-  border-left: none;
+  border-inline-start: none;
 }
 .ui.table > tfoot > tr:first-child > th:first-child,
 .ui.table > tfoot > tr:first-child > td:first-child {
@@ -79,13 +79,13 @@
 
 .ui.table > tr > td,
 .ui.table > tbody > tr > td {
-  border-top: 1px solid var(--color-secondary-alpha-50);
+  border-block-start: 1px solid var(--color-secondary-alpha-50);
   padding: 6px 5px;
   text-align: inherit;
 }
 .ui.table > tr:first-child > td,
 .ui.table > tbody > tr:first-child > td {
-  border-top: none;
+  border-block-start: none;
 }
 
 .ui.table.segment {
@@ -97,7 +97,7 @@
 
 @media only screen and (max-width: 767.98px) {
   .ui.table:not(.unstackable) {
-    width: 100%;
+    inline-size: 100%;
     padding: 0;
   }
   .ui.table:not(.unstackable) > thead,
@@ -115,7 +115,7 @@
   .ui.table:not(.unstackable) > tbody > tr > td,
   .ui.table:not(.unstackable) > tfoot > tr > td {
     display: block !important;
-    width: auto !important;
+    inline-size: auto !important;
   }
   .ui.table:not(.unstackable) > thead {
     display: block;
@@ -127,8 +127,7 @@
   .ui.ui.ui.ui.table:not(.unstackable) > thead > tr,
   .ui.ui.ui.ui.table:not(.unstackable) > tbody > tr,
   .ui.ui.ui.ui.table:not(.unstackable) > tfoot > tr {
-    padding-top: 1em;
-    padding-bottom: 1em;
+    padding-block: 1em;
   }
   .ui.ui.ui.ui.table:not(.unstackable) > tr > th,
   .ui.ui.ui.ui.table:not(.unstackable) > thead > tr > th,
@@ -154,7 +153,7 @@
 
 .ui.table[class*="left aligned"],
 .ui.table [class*="left aligned"] {
-  text-align: left;
+  text-align: start;
 }
 
 .ui.table[class*="center aligned"],
@@ -164,7 +163,7 @@
 
 .ui.table[class*="right aligned"],
 .ui.table [class*="right aligned"] {
-  text-align: right;
+  text-align: end;
 }
 
 .ui.table[class*="top aligned"],
@@ -179,7 +178,7 @@
 
 .ui.table th.collapsing,
 .ui.table td.collapsing {
-  width: 1px;
+  inline-size: 1px;
   white-space: nowrap;
 }
 
@@ -193,27 +192,24 @@
 }
 
 .ui.attached.table {
-  top: 0;
-  bottom: 0;
+  inset-block: 0;
   border-radius: 0;
   margin: 0;
-  width: 100%;
-  max-width: 100%;
+  inline-size: 100%;
+  max-inline-size: 100%;
   border: 1px solid var(--color-secondary);
 }
 .ui.attached + .ui.attached.table:not(.top) {
-  border-top: none;
+  border-block-start: none;
 }
 
 .ui[class*="bottom attached"].table {
-  bottom: 0;
-  margin-top: 0;
-  top: 0;
-  margin-bottom: 1em;
+  inset-block: 0;
+  margin-block: 0 1em;
   border-radius: 0 0 0.28571429rem 0.28571429rem;
 }
 .ui[class*="bottom attached"].table:last-child {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 .ui.striped.table > tr:nth-child(2n),
@@ -229,67 +225,67 @@
 /* Column Width */
 .ui.table th.one.wide,
 .ui.table td.one.wide {
-  width: 6.25%;
+  inline-size: 6.25%;
 }
 .ui.table th.two.wide,
 .ui.table td.two.wide {
-  width: 12.5%;
+  inline-size: 12.5%;
 }
 .ui.table th.three.wide,
 .ui.table td.three.wide {
-  width: 18.75%;
+  inline-size: 18.75%;
 }
 .ui.table th.four.wide,
 .ui.table td.four.wide {
-  width: 25%;
+  inline-size: 25%;
 }
 .ui.table th.five.wide,
 .ui.table td.five.wide {
-  width: 31.25%;
+  inline-size: 31.25%;
 }
 .ui.table th.six.wide,
 .ui.table td.six.wide {
-  width: 37.5%;
+  inline-size: 37.5%;
 }
 .ui.table th.seven.wide,
 .ui.table td.seven.wide {
-  width: 43.75%;
+  inline-size: 43.75%;
 }
 .ui.table th.eight.wide,
 .ui.table td.eight.wide {
-  width: 50%;
+  inline-size: 50%;
 }
 .ui.table th.nine.wide,
 .ui.table td.nine.wide {
-  width: 56.25%;
+  inline-size: 56.25%;
 }
 .ui.table th.ten.wide,
 .ui.table td.ten.wide {
-  width: 62.5%;
+  inline-size: 62.5%;
 }
 .ui.table th.eleven.wide,
 .ui.table td.eleven.wide {
-  width: 68.75%;
+  inline-size: 68.75%;
 }
 .ui.table th.twelve.wide,
 .ui.table td.twelve.wide {
-  width: 75%;
+  inline-size: 75%;
 }
 .ui.table th.thirteen.wide,
 .ui.table td.thirteen.wide {
-  width: 81.25%;
+  inline-size: 81.25%;
 }
 .ui.table th.fourteen.wide,
 .ui.table td.fourteen.wide {
-  width: 87.5%;
+  inline-size: 87.5%;
 }
 .ui.table th.fifteen.wide,
 .ui.table td.fifteen.wide {
-  width: 93.75%;
+  inline-size: 93.75%;
 }
 .ui.table th.sixteen.wide,
 .ui.table td.sixteen.wide {
-  width: 100%;
+  inline-size: 100%;
 }
 
 .ui.basic.table {
@@ -301,10 +297,10 @@
 .ui.basic.table > tfoot > tr > th,
 .ui.basic.table > tr > th {
   background: transparent;
-  border-left: none;
+  border-inline-start: none;
 }
 .ui.basic.table > tbody > tr {
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 .ui.basic.table > tbody > tr > td,
 .ui.basic.table > tfoot > tr > td,
@@ -325,7 +321,7 @@
 .ui[class*="very basic"].table:not(.striped) > tr > td:first-child,
 .ui[class*="very basic"].table:not(.striped) > tbody > tr > td:first-child,
 .ui[class*="very basic"].table:not(.striped) > tfoot > tr > td:first-child {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 .ui[class*="very basic"].table:not(.striped) > tr > th:last-child,
 .ui[class*="very basic"].table:not(.striped) > thead > tr > th:last-child,
@@ -334,10 +330,10 @@
 .ui[class*="very basic"].table:not(.striped) > tr > td:last-child,
 .ui[class*="very basic"].table:not(.striped) > tbody > tr > td:last-child,
 .ui[class*="very basic"].table:not(.striped) > tfoot > tr > td:last-child {
-  padding-right: 0;
+  padding-inline-end: 0;
 }
 .ui[class*="very basic"].table:not(.striped) > thead > tr:first-child > th {
-  padding-top: 0;
+  padding-block-start: 0;
 }
 
 .ui.celled.table > tr > th,
@@ -347,7 +343,7 @@
 .ui.celled.table > tr > td,
 .ui.celled.table > tbody > tr > td,
 .ui.celled.table > tfoot > tr > td {
-  border-left: 1px solid var(--color-secondary-alpha-50);
+  border-inline-start: 1px solid var(--color-secondary-alpha-50);
 }
 .ui.celled.table > tr > th:first-child,
 .ui.celled.table > thead > tr > th:first-child,
@@ -356,15 +352,14 @@
 .ui.celled.table > tr > td:first-child,
 .ui.celled.table > tbody > tr > td:first-child,
 .ui.celled.table > tfoot > tr > td:first-child {
-  border-left: none;
+  border-inline-start: none;
 }
 
 .ui.compact.table > tr > th,
 .ui.compact.table > thead > tr > th,
 .ui.compact.table > tbody > tr > th,
 .ui.compact.table > tfoot > tr > th {
-  padding-left: 0.7em;
-  padding-right: 0.7em;
+  padding-inline: 0.7em;
 }
 .ui.compact.table > tr > td,
 .ui.compact.table > tbody > tr > td,
@@ -376,10 +371,10 @@
 .ui.table > thead > tr > th:first-of-type,
 .ui.table > tbody > tr > td:first-of-type,
 .ui.table > tr > td:first-of-type {
-  padding-left: 10px;
+  padding-inline-start: 10px;
 }
 .ui.table > thead > tr > th:last-of-type,
 .ui.table > tbody > tr > td:last-of-type,
 .ui.table > tr > td:last-of-type {
-  padding-right: 10px;
+  padding-inline-end: 10px;
 }

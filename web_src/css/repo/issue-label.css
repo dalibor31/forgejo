@@ -5,36 +5,36 @@
 }
 
 .issue-label-list .item {
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
   display: flex;
   padding: 1em 0;
   margin: 0;
 }
 
 .issue-label-list .item:first-child {
-  padding-top: 0;
+  padding-block-start: 0;
 }
 
 .issue-label-list .item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+  border-block-end: none;
+  padding-block-end: 0;
 }
 
 .issue-label-list .item .label-title {
-  width: 33%;
+  inline-size: 33%;
 }
 
 .issue-label-list .item .label-issues {
-  width: 33%;
+  inline-size: 33%;
 }
 
 .issue-label-list .item .label-operation {
-  width: 33%;
+  inline-size: 33%;
 }
 
 .issue-label-list .item a {
   font-size: 12px;
-  padding-right: 10px;
+  padding-inline-end: 10px;
   color: var(--color-text-light);
 }
 
@@ -43,10 +43,10 @@
 }
 
 .label-operation .label {
-  height: fit-content;
+  block-size: fit-content;
 }
 
 .archived-label-hint {
-  float: right;
+  float: inline-end;
   margin: -12px;
 }

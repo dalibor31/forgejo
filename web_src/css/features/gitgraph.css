@@ -1,13 +1,13 @@
 #git-graph-content {
-  overflow-x: auto;
-  width: 100%;
-  min-height: 250px;
+  overflow-inline: auto;
+  inline-size: 100%;
+  min-block-size: 250px;
 }
 
 #git-graph-heading {
   display: flex;
   justify-content: space-between;
-  padding-bottom: 20px;
+  padding-block-end: 20px;
 }
 
 #git-graph-heading-left {
@@ -25,7 +25,7 @@
   }
 
   #git-graph-heading-left {
-    margin-right: 1rem;
+    margin-inline-end: 1rem;
   }
 
   #git-graph-heading h2 {
@@ -33,7 +33,7 @@
   }
 
   #git-graph-container #flow-select-refs-dropdown {
-    min-width: 250px;
+    min-inline-size: 250px;
   }
 }
 
@@ -44,7 +44,7 @@
   }
 
   #git-graph-heading-left {
-    margin-bottom: 1rem;
+    margin-block-end: 1rem;
   }
 }
 
@@ -53,24 +53,23 @@
 }
 
 #git-graph-container #flow-select-refs-dropdown .ui.label {
-  max-width: 180px;
+  max-inline-size: 180px;
   display: inline-flex !important;
   align-items: center;
 }
 
 #git-graph-container #flow-select-refs-dropdown .default.text {
-  padding-top: 4px;
-  padding-bottom: 4px;
+  padding-block: 4px;
 }
 
 #git-graph-container #flow-select-refs-dropdown input.search {
   position: relative;
-  top: 1px;
+  inset-block-start: 1px;
 }
 
 #git-graph-container li {
   list-style-type: none;
-  height: 24px;
+  block-size: 24px;
   line-height: 24px;
   white-space: nowrap;
   display: flex;
@@ -95,15 +94,15 @@
 
 #git-graph-container li a em {
   color: var(--color-red);
-  border-bottom: 1px dotted var(--color-secondary);
+  border-block-end: 1px dotted var(--color-secondary);
   text-decoration: none;
   font-style: normal;
 }
 
 #git-graph-container #rel-container {
-  max-width: 30%;
-  overflow-x: auto;
-  float: left;
+  max-inline-size: 30%;
+  overflow-inline: auto;
+  float: inline-start;
 }
 
 #git-graph-container #rev-list {
@@ -117,21 +116,21 @@
 
 #git-graph-container #rev-list .commit-refs .button {
   padding: 2px 4px;
-  margin-right: 0.25em;
+  margin-inline-end: 0.25em;
   display: inline-block;
-  max-width: 200px;
+  max-inline-size: 200px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 #git-graph-container #rev-list .sha.label {
-  height: 23px;
+  block-size: 23px;
 }
 
 #git-graph-container #rev-list .author img.ui.avatar {
-  width: auto;
-  height: 18px;
-  max-width: none;
+  inline-size: auto;
+  block-size: 18px;
+  max-inline-size: none;
 }
 
 #git-graph-container #graph-raw-list {

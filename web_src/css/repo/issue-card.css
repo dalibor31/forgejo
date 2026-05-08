@@ -11,7 +11,7 @@
 
 .issue-card-icon,
 .issue-card-unpin {
-  margin-top: 1px;
+  margin-block-start: 1px;
   flex-shrink: 0;
 }
 
@@ -26,7 +26,7 @@
 
 .issue-card-bottom {
   display: flex;
-  width: 100%;
+  inline-size: 100%;
   justify-content: space-between;
   gap: 0.25em;
 }

@@ -1,5 +1,5 @@
 .image-diff-tabs {
-  min-height: 60px;
+  min-block-size: 60px;
 
 }
 .image-diff-tabs.is-loading .tab {
@@ -54,30 +54,30 @@
 
 .image-diff-container .diff-swipe .swipe-frame .swipe-container {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   display: block;
-  border-left: 2px solid var(--color-secondary-dark-8);
-  height: 100%;
+  border-inline-start: 2px solid var(--color-secondary-dark-8);
+  block-size: 100%;
   overflow: hidden;
 }
 
 .image-diff-container .diff-swipe .swipe-frame .swipe-container .after-container {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .image-diff-container .diff-swipe .swipe-frame .swipe-bar {
   position: absolute;
-  height: 100%;
-  top: 0;
-  left: 0;
+  block-size: 100%;
+  inset-block-start: 0;
+  inset-inline-start: 0;
 }
 
 .image-diff-container .diff-swipe .swipe-frame .swipe-bar .handle {
   background: var(--color-secondary-dark-8);
-  left: -5px;
-  height: 12px;
-  width: 12px;
+  inset-inline-start: -5px;
+  block-size: 12px;
+  inline-size: 12px;
   position: absolute;
   transform: rotate(45deg);
   box-sizing: border-box;
@@ -88,11 +88,11 @@
 }
 
 .image-diff-container .diff-swipe .swipe-frame .swipe-bar .top-handle {
-  top: -12px;
+  inset-block-start: -12px;
 }
 
 .image-diff-container .diff-swipe .swipe-frame .swipe-bar .bottom-handle {
-  bottom: -14px;
+  inset-block-end: -14px;
 }
 
 .image-diff-container .diff-overlay {
@@ -110,5 +110,5 @@
 }
 
 .image-diff-container .diff-overlay input {
-  max-width: 300px;
+  max-inline-size: 300px;
 }

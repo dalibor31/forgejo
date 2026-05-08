@@ -4,17 +4,16 @@
 }
 
 .js-color-picker-input input {
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
-  padding-left: 32px !important;
+  padding-block: 8px !important;
+  padding-inline-start: 32px !important;
 }
 
 .js-color-picker-input .preview-square {
   position: absolute;
   aspect-ratio: 1;
-  height: 16px;
-  left: 10px;
-  top: 50%;
+  block-size: 16px;
+  inset-inline-start: 10px;
+  inset-block-start: 50%;
   transform: translateY(-50%);
   border-radius: 2px;
   background: repeating-linear-gradient(45deg, #aaa 25%, transparent 25%, transparent 75%, #aaa 75%, #aaa), repeating-linear-gradient(45deg, #aaa 25%, #fff 25%, #fff 75%, #aaa 75%, #aaa); /* stylelint-disable-line scale-unlimited/declaration-strict-value */
@@ -25,21 +24,21 @@
 .js-color-picker-input .preview-square::after {
   content: "";
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   border-radius: inherit;
   background-color: currentcolor;
 }
 
 hex-color-picker {
-  width: 180px;
-  height: 120px;
+  inline-size: 180px;
+  block-size: 120px;
 }
 
 hex-color-picker::part(hue-pointer),
 hex-color-picker::part(saturation-pointer) {
-  width: 22px;
-  height: 22px;
+  inline-size: 22px;
+  block-size: 22px;
 }
 
 hex-color-picker::part(hue) {

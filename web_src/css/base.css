@@ -62,7 +62,7 @@
 }
 
 html, body {
-  height: 100%;
+  block-size: 100%;
   font-size: 14px;
 }
 
@@ -74,7 +74,7 @@ body {
   tab-size: var(--tab-size);
   display: flex;
   flex-direction: column;
-  overflow-x: visible;
+  overflow-inline: visible;
   overflow-wrap: break-word;
   text-autospace: normal;
   text-spacing-trim: normal;
@@ -143,7 +143,7 @@ h5 {
 }
 
 h1 {
-  min-height: 1rem;
+  min-block-size: 1rem;
   font-size: 2rem;
 }
 
@@ -168,7 +168,7 @@ h2:first-child,
 h3:first-child,
 h4:first-child,
 h5:first-child {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 
 h1:last-child,
@@ -176,7 +176,7 @@ h2:last-child,
 h3:last-child,
 h4:last-child,
 h5:last-child {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 p {
@@ -185,11 +185,11 @@ p {
 }
 
 p:first-child {
-  margin-top: 0;
+  margin-block-start: 0;
 }
 
 p:last-child {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 table {
@@ -279,7 +279,7 @@ relative-time::part(relative-time)::selection {
 }
 
 .ui.partial.secondary.menu {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 
 a {
@@ -352,8 +352,8 @@ a.label,
 }
 
 .ui.search > .results .result .image {
-  width: auto;
-  height: auto;
+  inline-size: auto;
+  block-size: auto;
 }
 
 .ui.search > .results .result:hover,
@@ -390,7 +390,7 @@ a.label,
 }
 
 .ui.menu .item > .svg {
-  margin-right: 0.35em;
+  margin-inline-end: 0.35em;
 }
 
 .ui.menu .dropdown.item:hover,
@@ -475,11 +475,10 @@ a.label,
 
 /* fix misaligned images in webhook dropdown */
 .ui.dropdown .menu > .item > img {
-  margin-top: -0.25rem;
-  margin-bottom: -0.25rem;
+  margin-block: -0.25rem;
 }
 .ui.dropdown .menu > .item > svg {
-  margin-right: .78rem; /* use the same margin as for <img> */
+  margin-inline-end: .78rem; /* use the same margin as for <img> */
 }
 
 .ui.selection.dropdown .menu > .item {
@@ -508,9 +507,8 @@ a.label,
 
 /* extend fomantic style '.ui.dropdown > .text > img' to include svg.img */
 .ui.dropdown > .text > .img {
-  margin-left: 0;
+  margin-inline: 0 0.78571429rem;
   float: none;
-  margin-right: 0.78571429rem;
 }
 
 .ui.dropdown > .text > .description,
@@ -521,13 +519,11 @@ a.label,
 /* replace item margin on secondary menu items with gap and remove both the
    negative margins on the menu as well as margin on the items */
 .ui.secondary.menu {
-  margin-left: 0;
-  margin-right: 0;
+  margin-inline: 0;
   gap: .35714286em;
 }
 .ui.secondary.menu .item {
-  margin-left: 0;
-  margin-right: 0;
+  margin-inline: 0;
 }
 
 .ui.secondary.menu .dropdown.item:hover,
@@ -566,8 +562,8 @@ a.label,
 }
 
 .ui.form textarea:not([rows]) {
-  height: var(--min-height-textarea); /* override fomantic default 12em */
-  min-height: var(--min-height-textarea); /* override fomantic default 8em */
+  block-size: var(--min-height-textarea); /* override fomantic default 12em */
+  min-block-size: var(--min-height-textarea); /* override fomantic default 8em */
 }
 
 /* styles from removed fomantic transition module */
@@ -639,22 +635,22 @@ img.ui.avatar,
 
 .full.height {
   flex-grow: 1;
-  padding-bottom: 80px;
+  padding-block-end: 80px;
 }
 
 /* add margin below .secondary nav when it is the first child */
 .page-content > :first-child.secondary-nav {
-  margin-bottom: 14px;
+  margin-block-end: 14px;
 }
 
 /* add margin to all pages when there is no .secondary.nav */
 .page-content > :first-child:not(.secondary-nav) {
-  margin-top: var(--page-spacing);
+  margin-block-start: var(--page-spacing);
 }
 /* if .ui.grid is the first child the first grid-column has 'padding-top: 1rem' which we need
    to compensate here */
 .page-content > :first-child.ui.grid {
-  margin-top: calc(var(--page-spacing) - 1rem);
+  margin-block-start: calc(var(--page-spacing) - 1rem);
 }
 
 .ui.pagination.menu .active.item {
@@ -761,7 +757,7 @@ img.ui.avatar,
 }
 
 .ui.menu .ui.dropdown.item .menu .item {
-  width: 100%;
+  inline-size: 100%;
 }
 
 .ui.dropdown .menu > .header {
@@ -769,15 +765,15 @@ img.ui.avatar,
 }
 
 .ui .text.left {
-  text-align: left !important;
+  text-align: start !important;
 }
 
 .ui .text.right {
-  text-align: right !important;
+  text-align: end !important;
 }
 
 .ui .text.truncate {
-  overflow-x: hidden;
+  overflow-inline: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: inline-block;
@@ -788,41 +784,40 @@ img.ui.avatar,
 }
 
 .ui .message > ul {
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
   display: table;
-  text-align: left;
+  text-align: start;
 }
 
 .ui .header > i + .content {
-  padding-left: 0.75rem;
+  padding-inline-start: 0.75rem;
   vertical-align: middle;
 }
 
 .ui .form .autofill-dummy {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
   overflow: hidden;
   z-index: -10000;
 }
 
 .ui .form .sub.field {
-  margin-left: 25px;
+  margin-inline-start: 25px;
 }
 
 .ui .button.truncate {
   display: inline-block;
-  max-width: 100%;
+  max-inline-size: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: top;
   white-space: nowrap;
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .ui.status.buttons .svg {
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 .ui.inline.delete-button {
@@ -890,8 +885,8 @@ img.ui.avatar,
   .ui.pagination.menu .item:not(.active,.navigation),
   .ui.pagination.menu .item.navigation span.navigation_label {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    inline-size: 1px;
+    block-size: 1px;
     padding: 0;
     margin: -1px;
     overflow: hidden;
@@ -902,24 +897,23 @@ img.ui.avatar,
 }
 
 .ui.pagination.menu.narrow .item {
-  padding-left: 8px;
-  padding-right: 8px;
-  min-width: 1em;
+  padding-inline: 8px;
+  min-inline-size: 1em;
   text-align: center;
 }
 
 .ui.pagination.menu.narrow .item .icon {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 .ui.floating.dropdown .overflow.menu .scrolling.menu.items {
   border-radius: 0 !important;
   box-shadow: none !important;
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .user-menu > .item {
-  width: 100%;
+  inline-size: 100%;
   border-radius: 0 !important;
 }
 
@@ -933,9 +927,9 @@ img.ui.avatar,
 
 .color-preview {
   display: inline-block;
-  margin-left: 0.4em;
-  height: 0.67em;
-  width: 0.67em;
+  margin-inline-start: 0.4em;
+  block-size: 0.67em;
+  inline-size: 0.67em;
   border-radius: var(--border-radius);
 }
 
@@ -949,35 +943,35 @@ img.ui.avatar,
 }
 
 blockquote.attention-note {
-  border-left-color: var(--color-blue-dark-1);
+  border-inline-start-color: var(--color-blue-dark-1);
 }
 strong.attention-note, svg.attention-note {
   color: var(--color-blue-dark-1);
 }
 
 blockquote.attention-tip {
-  border-left-color: var(--color-success-text);
+  border-inline-start-color: var(--color-success-text);
 }
 strong.attention-tip, svg.attention-tip {
   color: var(--color-success-text);
 }
 
 blockquote.attention-important {
-  border-left-color: var(--color-violet-dark-1);
+  border-inline-start-color: var(--color-violet-dark-1);
 }
 strong.attention-important, svg.attention-important {
   color: var(--color-violet-dark-1);
 }
 
 blockquote.attention-warning {
-  border-left-color: var(--color-warning-text);
+  border-inline-start-color: var(--color-warning-text);
 }
 strong.attention-warning, svg.attention-warning {
   color: var(--color-warning-text);
 }
 
 blockquote.attention-caution {
-  border-left-color: var(--color-red-dark-1);
+  border-inline-start-color: var(--color-red-dark-1);
 }
 strong.attention-caution, svg.attention-caution {
   color: var(--color-red-dark-1);
@@ -988,9 +982,9 @@ strong.attention-caution, svg.attention-caution {
 }
 
 overflow-menu {
-  border-bottom: 1px solid var(--color-secondary) !important;
+  border-block-end: 1px solid var(--color-secondary) !important;
   display: flex;
-  overflow-x: auto;
+  overflow-inline: auto;
 }
 
 overflow-menu .overflow-menu-items {
@@ -999,8 +993,8 @@ overflow-menu .overflow-menu-items {
 }
 
 overflow-menu .overflow-menu-items .item {
-  margin-bottom: 0 !important; /* reset fomantic's margin, because the active menu has special bottom border */
-  height: 100%;
+  margin-block-end: 0 !important; /* reset fomantic's margin, because the active menu has special bottom border */
+  block-size: 100%;
 }
 
 overflow-menu .overflow-menu-items .item > .svg {
@@ -1008,7 +1002,7 @@ overflow-menu .overflow-menu-items .item > .svg {
 }
 
 overflow-menu .ui.label {
-  margin-left: 7px !important; /* save some space */
+  margin-inline-start: 7px !important; /* save some space */
 }
 
 .activity-bar-graph {
@@ -1021,7 +1015,7 @@ overflow-menu .ui.label {
 }
 
 .oauth2-authorize-application-box {
-  margin-top: 3em !important;
+  margin-block-start: 3em !important;
 }
 
 /* multiple radio or checkboxes as inline element */
@@ -1032,12 +1026,11 @@ overflow-menu .ui.label {
 
 .inline-grouped-list > .ui {
   display: block;
-  margin-top: 5px;
-  margin-bottom: 10px;
+  margin-block: 5px 10px;
 }
 
 .inline-grouped-list > .ui:first-child {
-  margin-top: 1px;
+  margin-block-start: 1px;
 }
 
 .ui.menu .item > .label {
@@ -1058,14 +1051,14 @@ overflow-menu .ui.label {
 
 .lines-num {
   padding: 0 8px;
-  text-align: right !important;
+  text-align: end !important;
   color: var(--color-text-light-2);
-  width: 1%;
+  inline-size: 1%;
   font-family: var(--fonts-monospace);
 }
 
 .lines-num span.bottom-line::after {
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .lines-num span::after {
@@ -1085,8 +1078,7 @@ overflow-menu .ui.label {
   font-size: 12px;
   font-family: var(--fonts-monospace);
   line-height: 20px;
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-block: 0;
   vertical-align: top;
 }
 
@@ -1104,8 +1096,8 @@ overflow-menu .ui.label {
 .lines-num ol li,
 .lines-code ol li {
   display: block;
-  width: calc(100% - 1ch);
-  padding-left: 1ch;
+  inline-size: calc(100% - 1ch);
+  padding-inline-start: 1ch;
 }
 
 .code-inner {
@@ -1125,11 +1117,11 @@ overflow-menu .ui.label {
   vertical-align: top;
   color: var(--color-text-light-1);
   padding: 0 !important;
-  width: 1%;
+  inline-size: 1%;
 }
 
 .lines-commit .blame-info {
-  width: min(26vw, 300px);
+  inline-size: min(26vw, 300px);
   display: block;
   padding: 0 0 0 6px;
   line-height: 20px;
@@ -1156,20 +1148,20 @@ overflow-menu .ui.label {
 .blame-avatar {
   display: flex;
   align-items: center;
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 .top-line-blame {
-  border-top: 1px solid var(--color-secondary);
+  border-block-start: 1px solid var(--color-secondary);
 }
 
 .code-view tr.top-line-blame:first-of-type {
-  border-top: none;
+  border-block-start: none;
 }
 
 .lines-code .bottom-line,
 .lines-commit .bottom-line {
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .code-view {
@@ -1178,14 +1170,14 @@ overflow-menu .ui.label {
 }
 
 .code-view table {
-  width: 100%;
+  inline-size: 100%;
 }
 
 .color-icon {
   display: inline-block;
   border-radius: var(--border-radius-full);
-  height: 14px;
-  width: 14px;
+  block-size: 14px;
+  inline-size: 14px;
 }
 
 .rss-icon {
@@ -1201,7 +1193,7 @@ table th[data-sortt-desc]:hover {
 
 table th[data-sortt-asc] .svg,
 table th[data-sortt-desc] .svg {
-  margin-left: 0.25rem;
+  margin-inline-start: 0.25rem;
 }
 
 .ui.dropdown .menu .item {
@@ -1233,8 +1225,8 @@ table th[data-sortt-desc] .svg {
 .reaction img {
   border-width: 0 !important;
   margin: 0 !important;
-  width: 1em !important;
-  height: 1em !important;
+  inline-size: 1em !important;
+  block-size: 1em !important;
   vertical-align: -0.15em;
 }
 
@@ -1285,13 +1277,13 @@ table th[data-sortt-desc] .svg {
   content: attr(data-text);
   visibility: hidden;
   display: block;
-  height: 0;
+  block-size: 0;
 }
 
 .flash-error details code,
 .flash-warning details code {
   display: block;
-  text-align: left;
+  text-align: start;
 }
 
 .truncated-item-container {
@@ -1312,21 +1304,20 @@ table th[data-sortt-desc] .svg {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: -0.5em;
-  margin-bottom: -0.5em;
+  margin-block: -0.5em;
 }
 
 .precolors {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-left: 1em;
+  margin-inline-start: 1em;
 }
 
 .precolors .color {
   display: inline-block;
-  width: 15px;
-  height: 15px;
+  inline-size: 15px;
+  block-size: 15px;
 }
 
 .ui.dropdown:not(.button) {
@@ -1341,13 +1332,13 @@ table th[data-sortt-desc] .svg {
 
 .ui.dropdown.mini.button,
 .ui.dropdown.tiny.button {
-  padding-right: 20px;
+  padding-inline-end: 20px;
 }
 .ui.dropdown.button {
-  padding-right: 22px;
+  padding-inline-end: 22px;
 }
 .ui.dropdown.large.button {
-  padding-right: 24px;
+  padding-inline-end: 24px;
 }
 
 /* Gitea uses SVG images instead of Fomantic builtin "<i>" font icons, so we need to reset the icon styles */
@@ -1355,7 +1346,7 @@ table th[data-sortt-desc] .svg {
   position: initial; /* plain dropdown and button dropdown use flex layout for icons */
   padding: 0;
   margin: 0;
-  height: auto;
+  block-size: auto;
 }
 
 .ui.ui.dropdown > .icon.icon:hover {
@@ -1365,16 +1356,16 @@ table th[data-sortt-desc] .svg {
 .ui.ui.button.dropdown > .icon.icon,
 .ui.ui.selection.dropdown > .icon.icon {
   position: absolute; /* selection dropdown uses absolute layout for icons */
-  top: 50%;
+  inset-block-start: 50%;
   transform: translateY(-50%);
 }
 
 .ui.ui.dropdown > .dropdown.icon {
-  right: 0.5em;
+  inset-inline-end: 0.5em;
 }
 
 .ui.ui.dropdown > .remove.icon {
-  right: 2em;
+  inset-inline-end: 2em;
 }
 
 .btn,
@@ -1386,7 +1377,7 @@ table th[data-sortt-desc] .svg {
   align-items: center;
   gap: .25rem;
   vertical-align: middle;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .ui.ui.button {
@@ -1407,5 +1398,5 @@ table th[data-sortt-desc] .svg {
   display: flex;
   align-items: center;
   gap: .25rem;
-  min-width: 0;
+  min-inline-size: 0;
 }

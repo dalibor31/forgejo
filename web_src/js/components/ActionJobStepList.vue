@@ -95,9 +95,9 @@ export default {
 <style scoped>
 
 .job-step-container {
-  max-height: 100%;
+  max-block-size: 100%;
   border-radius: 0 0 var(--border-radius) var(--border-radius);
-  border-top: 1px solid var(--color-console-border);
+  border-block-start: 1px solid var(--color-console-border);
   z-index: 0;
 }
 

@@ -466,7 +466,7 @@ export default {
 ul {
   list-style: none;
   margin: 0;
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 ul li {
@@ -474,25 +474,24 @@ ul li {
 }
 
 ul li:not(:last-child) {
-  border-bottom: 1px solid var(--color-secondary);
+  border-block-end: 1px solid var(--color-secondary);
 }
 
 .repos-search {
-  padding-bottom: 0 !important;
+  padding-block-end: 0 !important;
 }
 
 .repos-filter {
-  margin-top: 0 !important;
-  border-bottom-width: 0 !important;
+  margin-block-start: 0 !important;
+  border-block-end-width: 0 !important;
 }
 
 .repos-filter .item {
-  padding-left: 6px !important;
-  padding-right: 6px !important;
+  padding-inline: 6px !important;
 }
 
 .repo-list-link {
-  min-width: 0; /* for text truncation */
+  min-inline-size: 0; /* for text truncation */
   display: flex;
   align-items: center;
   flex: 1;
@@ -504,16 +503,15 @@ ul li:not(:last-child) {
 }
 
 .repo-list-icon {
-  min-width: 16px;
-  margin-right: 2px;
+  min-inline-size: 16px;
+  margin-inline-end: 2px;
 }
 
 /* octicon-mirror has no padding inside the SVG */
 .repo-list-icon.octicon-mirror {
-  width: 14px;
-  min-width: 14px;
-  margin-left: 1px;
-  margin-right: 3px;
+  inline-size: 14px;
+  min-inline-size: 14px;
+  margin-inline: 1px 3px;
 }
 
 .repo-owner-name-list li.active {

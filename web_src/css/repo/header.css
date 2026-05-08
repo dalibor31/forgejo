@@ -1,9 +1,9 @@
 .repository .secondary-nav {
-  padding-top: 12px;
+  padding-block-start: 12px;
 }
 
 .repository .secondary-nav .fork-flag {
-  margin-top: 0.5rem;
+  margin-block-start: 0.5rem;
   font-size: 12px;
 }
 
@@ -12,7 +12,7 @@
   flex-flow: row wrap;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 4px;
+  margin-block-end: 4px;
 }
 
 .repo-header .flex-item {

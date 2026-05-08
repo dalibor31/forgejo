@@ -1,13 +1,13 @@
 .runner-container {
-  padding-bottom: 30px;
+  padding-block-end: 30px;
 }
 
 .runner-container .ui.table.segment {
-  overflow-x: auto;
+  overflow-inline: auto;
 }
 
 .runner-container .runner-ops > a {
-  margin-left: 0.5em;
+  margin-inline-start: 0.5em;
 }
 
 .runner-container .runner-ops-delete {
@@ -75,8 +75,8 @@
 }
 
 .runner-container .indicator-offline > div, .runner-container .indicator-idle > div, .runner-container .indicator-active > div {
-  width: 0.5rem;
-  height: 0.5rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
   border-radius: calc(infinity * 1px);
   background-color: currentcolor;
 }
@@ -123,8 +123,8 @@
 .runner-container dl dt {
   flex: none;
   font-weight: var(--font-weight-medium);
-  width: 12rem;
-  padding-right: 1.5rem;
+  inline-size: 12rem;
+  padding-inline-end: 1.5rem;
 }
 
 .runner-container dl dd {
@@ -132,7 +132,7 @@
 }
 
 .run-list-item-right {
-  width: 130px;
+  inline-size: 130px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -149,7 +149,7 @@
 
 .run-list .flex-item-trailing {
   flex-wrap: nowrap;
-  width: 280px;
+  inline-size: 280px;
   flex: 0 0 280px;
 }
 
@@ -161,29 +161,28 @@
   .run-list .flex-item-trailing {
     flex-direction: column;
     align-items: flex-end;
-    width: auto;
+    inline-size: auto;
     flex-basis: auto;
   }
   .run-list-item-right,
   .run-list-ref {
-    max-width: 110px;
+    max-inline-size: 110px;
   }
 }
 
 #workflow_dispatch_dropdown {
-  min-width: min-content;
+  min-inline-size: min-content;
 }
 #workflow_dispatch_dropdown > button {
   white-space: nowrap;
 }
 #workflow_dispatch_dropdown .menu {
-  max-height: 500px;
-  overflow-x: auto;
+  max-block-size: 500px;
+  overflow-inline: auto;
 }
 @media (max-width: 640px) or (767.98px < width < 854px) {
   #workflow_dispatch_dropdown .menu {
-    left: auto;
-    right: 0;
+    inset-inline: auto 0;
   }
 }
 
@@ -210,7 +209,7 @@
 .ui.vertical.menu.actions-menu .item .error {
   display: flex;
   align-items: center;
-  margin-left: 1rem;
+  margin-inline-start: 1rem;
 }
 
 .ui.vertical.menu.actions-menu .item .label {

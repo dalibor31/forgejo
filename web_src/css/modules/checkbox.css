@@ -3,27 +3,27 @@
 
 input[type="checkbox"],
 input[type="radio"] {
-  width: var(--checkbox-size);
-  height: var(--checkbox-size);
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
 }
 
 .ui.checkbox {
   position: relative;
   display: inline-block;
   vertical-align: baseline;
-  min-height: var(--checkbox-size);
+  min-block-size: var(--checkbox-size);
   line-height: var(--checkbox-size);
-  min-width: var(--checkbox-size);
+  min-inline-size: var(--checkbox-size);
   padding: 1px;
 }
 
 .ui.checkbox input[type="checkbox"],
 .ui.checkbox input[type="radio"] {
   position: absolute;
-  top: 1px;
-  left: 0;
-  width: var(--checkbox-size);
-  height: var(--checkbox-size);
+  inset-block-start: 1px;
+  inset-inline-start: 0;
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
 }
 
 .ui.checkbox input[type="checkbox"]:enabled,
@@ -41,7 +41,7 @@ input[type="radio"] {
 
 .ui.checkbox label,
 .ui.radio.checkbox label {
-  margin-left: 1.85714em;
+  margin-inline-start: 1.85714em;
 }
 
 .ui.checkbox + label {
@@ -56,35 +56,35 @@ input[type="radio"] {
 }
 
 .ui.radio.checkbox {
-  min-height: var(--checkbox-size);
+  min-block-size: var(--checkbox-size);
 }
 
 /* "switch" styled checkbox */
 
 .ui.toggle.checkbox {
-  min-height: 1.5rem;
+  min-block-size: 1.5rem;
 }
 .ui.toggle.checkbox input {
-  width: 3.5rem;
-  height: 21px;
+  inline-size: 3.5rem;
+  block-size: 21px;
   opacity: 0;
   z-index: 3;
 }
 .ui.toggle.checkbox label {
-  min-height: 1.5rem;
-  padding-left: 4.5rem;
-  padding-top: 0.15em;
+  min-block-size: 1.5rem;
+  padding-inline-start: 4.5rem;
+  padding-block-start: 0.15em;
 }
 .ui.toggle.checkbox label::before {
   display: block;
   position: absolute;
   content: "";
   z-index: 1;
-  top: 0;
-  width: 49px;
-  height: 21px;
+  inset-block-start: 0;
+  inline-size: 49px;
+  block-size: 21px;
   border-radius: 500rem;
-  left: 0;
+  inset-inline-start: 0;
 }
 .ui.toggle.checkbox label::after {
   background: var(--color-white);
@@ -93,18 +93,18 @@ input[type="radio"] {
   content: "";
   opacity: 1;
   z-index: 2;
-  width: 18px;
-  height: 18px;
-  top: 1.5px;
-  left: 1.5px;
+  inline-size: 18px;
+  block-size: 18px;
+  inset-block-start: 1.5px;
+  inset-inline-start: 1.5px;
   border-radius: 500rem;
   transition: background 0.3s ease, left 0.3s ease;
 }
 .ui.toggle.checkbox input ~ label::after {
-  left: 1.5px;
+  inset-inline-start: 1.5px;
 }
 .ui.toggle.checkbox input:checked ~ label::after {
-  left: 29px;
+  inset-inline-start: 29px;
 }
 .ui.toggle.checkbox input:focus ~ label::before,
 .ui.toggle.checkbox label::before {

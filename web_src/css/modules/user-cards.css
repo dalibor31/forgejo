@@ -21,7 +21,7 @@
 .user-cards .card {
   display: flex;
   flex-direction: row;
-  width: 100%;
+  inline-size: 100%;
   margin: 0;
   padding: 14px;
   border-radius: 0.28571429rem;
@@ -39,17 +39,16 @@
 }
 
 .user-cards .card .avatar {
-  width: 48px;
-  height: 48px;
-  margin-right: 14px;
+  inline-size: 48px;
+  block-size: 48px;
+  margin-inline-end: 14px;
 }
 
 .user-cards .card .name {
-  margin-top: 0;
-  margin-bottom: 0;
+  margin-block: 0;
   font-weight: var(--font-weight-normal);
 }
 
 .user-cards .card .meta {
-  margin-top: 5px;
+  margin-block-start: 5px;
 }

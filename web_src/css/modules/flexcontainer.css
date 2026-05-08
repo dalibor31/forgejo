@@ -3,22 +3,22 @@
 .flex-container {
   display: flex !important;
   gap: var(--page-spacing);
-  margin-top: var(--page-spacing);
+  margin-block-start: var(--page-spacing);
 }
 
 /* small options menu on the left, used in settings/admin pages */
 .flex-container-nav {
-  width: 240px;
+  inline-size: 240px;
 }
 
 /* wide sidebar on the right, used in frontpage */
 .flex-container-sidebar {
-  width: 35%;
+  inline-size: 35%;
 }
 
 .flex-container-main {
   flex: 1;
-  min-width: 0; /* make the "text truncate" work, otherwise the flex axis is not limited and the text just overflows */
+  min-inline-size: 0; /* make the "text truncate" work, otherwise the flex axis is not limited and the text just overflows */
 }
 
 @media (max-width: 767.98px) {
@@ -28,6 +28,6 @@
   .flex-container-nav,
   .flex-container-sidebar {
     order: -1;
-    width: auto;
+    inline-size: auto;
   }
 }

@@ -287,17 +287,17 @@ export default {
 .branch-tag-item.active {
   border-color: var(--color-secondary);
   background: var(--color-menu);
-  border-top-left-radius: var(--border-radius);
-  border-top-right-radius: var(--border-radius);
+  border-start-start-radius: var(--border-radius);
+  border-start-end-radius: var(--border-radius);
 }
 
 .branch-tag-divider {
-  margin-top: -1px !important;
-  border-top: 1px solid var(--color-secondary);
+  margin-block-start: -1px !important;
+  border-block-start: 1px solid var(--color-secondary);
 }
 
 .scrolling.menu {
-  border-top: none !important;
+  border-block-start: none !important;
 }
 
 .menu .item .rss-icon {
@@ -309,6 +309,6 @@ export default {
 }
 
 .scrolling.menu .loading-indicator {
-  height: 4em;
+  block-size: 4em;
 }
 </style>

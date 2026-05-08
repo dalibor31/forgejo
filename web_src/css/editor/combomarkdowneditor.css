@@ -1,12 +1,12 @@
 .combo-markdown-editor {
-  width: 100%;
+  inline-size: 100%;
 }
 
 .combo-markdown-editor markdown-toolbar {
   cursor: default;
   display: flex;
   align-items: center;
-  padding-bottom: 10px;
+  padding-block-end: 10px;
   gap: .5rem;
   flex-wrap: wrap;
 }
@@ -45,13 +45,13 @@
 .ui.form .combo-markdown-editor textarea.markdown-text-editor,
 .combo-markdown-editor textarea.markdown-text-editor {
   display: block;
-  width: 100%;
-  max-height: calc(100vh - var(--min-height-textarea));
-  resize: vertical;
+  inline-size: 100%;
+  max-block-size: calc(100vh - var(--min-height-textarea));
+  resize: block;
 }
 
 .combo-markdown-editor .CodeMirror-scroll {
-  max-height: calc(100vh - var(--min-height-textarea));
+  max-block-size: calc(100vh - var(--min-height-textarea));
 }
 
 /* use the same styles as markup/content.css */
@@ -86,9 +86,9 @@ text-expander {
 
 text-expander .suggestions {
   position: absolute;
-  min-width: 180px;
+  min-inline-size: 180px;
   padding: 0;
-  margin-top: 24px;
+  margin-block-start: 24px;
   list-style: none;
   background: var(--color-box-body);
   border-radius: var(--border-radius);
@@ -106,7 +106,7 @@ text-expander .suggestions li {
 }
 
 text-expander .suggestions li + li {
-  border-top: 1px solid var(--color-secondary-alpha-40);
+  border-block-start: 1px solid var(--color-secondary-alpha-40);
 }
 
 text-expander .suggestions li:first-child {
@@ -127,7 +127,7 @@ text-expander .suggestions li:hover {
 
 text-expander .suggestions .fullname {
   font-weight: var(--font-weight-normal);
-  margin-left: 4px;
+  margin-inline-start: 4px;
   color: var(--color-text-light-1);
 }
 
@@ -138,7 +138,7 @@ text-expander .suggestions li[aria-selected="true"] span {
 }
 
 text-expander .suggestions img {
-  width: 24px;
-  height: 24px;
-  margin-right: 8px;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-inline-end: 8px;
 }

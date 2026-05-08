@@ -424,8 +424,8 @@ export default {
 </template>
 <style scoped>
 .main-graph {
-  height: 260px;
-  padding-top: 2px;
+  block-size: 260px;
+  padding-block-start: 2px;
 }
 
 .contributor-grid {
@@ -435,7 +435,7 @@ export default {
 }
 
 .contributor-grid > * {
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 @media (max-width: 991.98px) {
@@ -445,6 +445,6 @@ export default {
 }
 
 .contributor-name {
-  margin-bottom: 0;
+  margin-block-end: 0;
 }
 </style>

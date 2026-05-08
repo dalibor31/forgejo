@@ -271,17 +271,17 @@ export default {
     display: inline-block;
     padding: 7px 14px !important;
     line-height: 1.4;
-    width: 100%;
+    inline-size: 100%;
   }
 
   #diff-commit-selector-menu {
-    overflow-x: hidden;
-    max-height: 450px;
+    overflow-inline: hidden;
+    max-block-size: 450px;
   }
 
   #diff-commit-selector-menu .loading-indicator {
-    height: 200px;
-    width: 350px;
+    block-size: 200px;
+    inline-size: 350px;
   }
 
   #diff-commit-selector-menu .item,
@@ -290,7 +290,7 @@ export default {
     flex-direction: row;
     line-height: 1.4;
     padding: 7px 14px !important;
-    border-top: 1px solid var(--color-secondary) !important;
+    border-block-start: 1px solid var(--color-secondary) !important;
     gap: 0.25em;
   }
 
@@ -300,6 +300,6 @@ export default {
   }
 
   #diff-commit-selector-menu .commit-list-summary {
-    max-width: min(380px, 96vw);
+    max-inline-size: min(380px, 96vw);
   }
 </style>

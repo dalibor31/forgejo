@@ -5,18 +5,18 @@ fieldset {
 
 fieldset legend {
   font-weight: var(--font-weight-medium);
-  margin-bottom: 0.75em;
+  margin-block-end: 0.75em;
 }
 
 fieldset + fieldset > legend {
-  width: 100%;
-  padding-top: 1em;
-  border-top: 1px solid var(--color-secondary);
+  inline-size: 100%;
+  padding-block-start: 1em;
+  border-block-start: 1px solid var(--color-secondary);
 }
 
 fieldset label {
   display: block;
-  margin-bottom: 0.6em;
+  margin-block-end: 0.6em;
 }
 
 fieldset label:has(input[type="text"]),
@@ -26,7 +26,7 @@ fieldset label:has(input[type="number"]) {
 
 /* override inline style on custom input elements */
 fieldset label .ui.dropdown {
-  width: 100% !important;
+  inline-size: 100% !important;
 }
 
 fieldset .help {
@@ -42,13 +42,13 @@ fieldset label > input,
 fieldset label > textarea,
 fieldset label > .ui.dropdown,
 fieldset label + .ui.dropdown {
-  margin-top: 0.28rem !important;
+  margin-block-start: 0.28rem !important;
 }
 
 fieldset label > input[type="checkbox"],
 fieldset label > input[type="radio"] {
-  margin-right: 0.75em;
-  margin-top: 0 !important;
+  margin-inline-end: 0.75em;
+  margin-block-start: 0 !important;
   vertical-align: initial !important; /* overrides a semantic.css rule, remove when obsolete */
 }
 
@@ -59,7 +59,7 @@ fieldset label > input[type="radio"] {
 
   /* center columns except first */
   .optionmatrix td + td, .optionmatrix th + th {
-    min-width: 10em;
+    min-inline-size: 10em;
     text-align: center !important; /* overrides table.css "inherit" rule */
   }
 }
@@ -282,13 +282,13 @@ input:-webkit-autofill:active,
 
 .form .help {
   color: var(--color-secondary-dark-8);
-  padding-bottom: 0.6em;
+  padding-block-end: 0.6em;
   display: inline-block;
 }
 
 .m-captcha-style {
-  width: 100%;
-  height: 5em;
+  inline-size: 100%;
+  block-size: 5em;
   vertical-align: middle;
   display: inline-block;
 }
@@ -297,17 +297,17 @@ input:-webkit-autofill:active,
   .g-recaptcha-style,
   .h-captcha-style {
     margin: 0 auto !important;
-    width: 304px;
-    padding-left: 30px;
+    inline-size: 304px;
+    padding-inline-start: 30px;
   }
   .g-recaptcha-style iframe,
   .h-captcha-style iframe {
     border-radius: var(--border-radius) !important;
-    width: 302px !important;
-    height: 76px !important;
+    inline-size: 302px !important;
+    block-size: 76px !important;
   }
   .m-captcha-style {
-    width: 50%;
+    inline-size: 50%;
   }
 }
 
@@ -324,7 +324,7 @@ input:-webkit-autofill:active,
 .user.reset.password form,
 .user.signup form {
   margin: auto;
-  width: 700px !important;
+  inline-size: 700px !important;
 }
 
 .user.activate form .ui.message,
@@ -343,7 +343,7 @@ input:-webkit-autofill:active,
   .user.link-account form,
   .user.signin form,
   .user.signup form {
-    width: 800px !important;
+    inline-size: 800px !important;
   }
   .user.activate form .header,
   .user.forgot.password form .header,
@@ -351,11 +351,11 @@ input:-webkit-autofill:active,
   .user.link-account form .header,
   .user.signin form .header,
   .user.signup form .header {
-    padding-left: 280px !important;
+    padding-inline-start: 280px !important;
   }
   .user.activate form .inline.field > label {
-    text-align: right;
-    width: 250px !important;
+    text-align: end;
+    inline-size: 250px !important;
     word-wrap: break-word;
   }
   .user.activate form .help,
@@ -364,7 +364,7 @@ input:-webkit-autofill:active,
   .user.link-account form .help,
   .user.signin form .help,
   .user.signup form .help {
-    margin-left: 265px !important;
+    margin-inline-start: 265px !important;
   }
   .user.activate form .optional .title,
   .user.forgot.password form .optional .title,
@@ -372,7 +372,7 @@ input:-webkit-autofill:active,
   .user.link-account form .optional .title,
   .user.signin form .optional .title,
   .user.signup form .optional .title {
-    margin-left: 250px !important;
+    margin-inline-start: 250px !important;
   }
 }
 
@@ -383,7 +383,7 @@ input:-webkit-autofill:active,
   .user.link-account form .optional .title,
   .user.signin form .optional .title,
   .user.signup form .optional .title {
-    margin-left: 15px;
+    margin-inline-start: 15px;
   }
   .user.activate form .inline.field > label,
   .user.forgot.password form .inline.field > label,
@@ -401,7 +401,7 @@ input:-webkit-autofill:active,
 .user.link-account form .header,
 .user.signin form .header,
 .user.signup form .header {
-  padding-left: 0 !important;
+  padding-inline-start: 0 !important;
   text-align: center;
 }
 
@@ -411,7 +411,7 @@ input:-webkit-autofill:active,
 .user.link-account form .inline.field > label,
 .user.signin form .inline.field > label,
 .user.signup form .inline.field > label {
-  width: 200px;
+  inline-size: 200px;
 }
 
 @media (max-width: 767.98px) {
@@ -421,7 +421,7 @@ input:-webkit-autofill:active,
   .user.link-account form .inline.field > label,
   .user.signin form .inline.field > label,
   .user.signup form .inline.field > label {
-    width: 100% !important;
+    inline-size: 100% !important;
   }
 }
 
@@ -468,34 +468,34 @@ input:-webkit-autofill:active,
   .repository.new.repo form,
   .repository.new.migrate form,
   .repository.new.fork form {
-    width: 800px !important;
+    inline-size: 800px !important;
   }
   .moderation.new-report form .header,
   .repository.new.repo form .header,
   .repository.new.migrate form .header,
   .repository.new.fork form .header {
-    padding-left: 280px !important;
+    padding-inline-start: 280px !important;
   }
   .repository.new.migrate form .inline.field > label,
   .repository.new.fork form .inline.field > label {
-    text-align: right;
-    width: 250px !important;
+    text-align: end;
+    inline-size: 250px !important;
     word-wrap: break-word;
   }
   .repository.new.migrate form .help,
   .repository.new.fork form .help {
-    margin-left: 265px !important;
+    margin-inline-start: 265px !important;
   }
   .repository.new.repo form .optional .title,
   .repository.new.migrate form .optional .title,
   .repository.new.fork form .optional .title {
-    margin-left: 250px !important;
+    margin-inline-start: 250px !important;
   }
   .repository.new.migrate form .inline.field > input,
   .repository.new.fork form .inline.field > input,
   .repository.new.migrate form .inline.field > textarea,
   .repository.new.fork form .inline.field > textarea {
-    width: 50%;
+    inline-size: 50%;
   }
 }
 
@@ -503,7 +503,7 @@ input:-webkit-autofill:active,
   .repository.new.repo form .optional .title,
   .repository.new.migrate form .optional .title,
   .repository.new.fork form .optional .title {
-    margin-left: 15px;
+    margin-inline-start: 15px;
   }
   .repository.new.repo form .inline.field > label,
   .repository.new.migrate form .inline.field > label,
@@ -514,14 +514,14 @@ input:-webkit-autofill:active,
 
 .repository.new.migrate form .dropdown .text,
 .repository.new.fork form .dropdown .text {
-  margin-right: 0 !important;
+  margin-inline-end: 0 !important;
 }
 
 .moderation.new-report form .header,
 .repository.new.repo form .header,
 .repository.new.migrate form .header,
 .repository.new.fork form .header {
-  padding-left: 0 !important;
+  padding-inline-start: 0 !important;
   text-align: center;
 }
 
@@ -529,7 +529,7 @@ input:-webkit-autofill:active,
 .repository.new.fork form .selection.dropdown,
 .repository.new.fork form .field a {
   vertical-align: middle;
-  width: 50% !important;
+  inline-size: 50% !important;
 }
 
 @media (max-width: 767.98px) {
@@ -543,32 +543,32 @@ input:-webkit-autofill:active,
   .repository.new.repo form .selection.dropdown,
   .repository.new.migrate form .selection.dropdown,
   .repository.new.fork form .selection.dropdown {
-    width: 100% !important;
+    inline-size: 100% !important;
   }
   .repository.new.repo form .field button,
   .repository.new.migrate form .field button,
   .repository.new.fork form .field button,
   .repository.new.repo form .field a,
   .repository.new.migrate form .field a {
-    margin-bottom: 1em;
-    width: 100%;
+    margin-block-end: 1em;
+    inline-size: 100%;
   }
 }
 
 @media (min-width: 768px) {
   .repository.new.repo .ui.form #auto-init {
-    margin-left: 265px !important;
+    margin-inline-start: 265px !important;
   }
 }
 
 @media (max-width: 767.98px) {
   .repository.new.repo .ui.form .selection.dropdown:not(.owner) {
-    width: 100% !important;
+    inline-size: 100% !important;
   }
 }
 
 .ui.form .field > .selection.dropdown {
-  min-width: 14em; /* matches the default min width */
+  min-inline-size: 14em; /* matches the default min width */
 }
 
 .githook textarea {
@@ -578,10 +578,10 @@ input:-webkit-autofill:active,
 @media (max-width: 767.98px) {
   .new.org .ui.form .field button,
   .new.org .ui.form .field a {
-    margin-bottom: 1em;
-    width: 100%;
+    margin-block-end: 1em;
+    inline-size: 100%;
   }
   .new.org .ui.form .field input:not([type="checkbox"], [type="radio"]) {
-    width: 100% !important;
+    inline-size: 100% !important;
   }
 }

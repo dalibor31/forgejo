@@ -6,7 +6,7 @@
 }
 
 .tribute-container ul {
-  margin-top: 0 !important;
+  margin-block-start: 0 !important;
   background: var(--color-body) !important;
 }
 
@@ -17,7 +17,7 @@
 .tribute-container li span.fullname {
   font-weight: var(--font-weight-normal);
   font-size: 0.8rem;
-  margin-left: 3px;
+  margin-inline-start: 3px;
 }
 
 .tribute-container li.highlight,
@@ -33,10 +33,10 @@
 
 .tribute-item .emoji,
 .tribute-item img[src*="/avatar/"] {
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
 }
 
 .tribute-container img {
-  width: 1.5rem !important;
-  height: 1.5rem !important;
+  inline-size: 1.5rem !important;
+  block-size: 1.5rem !important;
 }
