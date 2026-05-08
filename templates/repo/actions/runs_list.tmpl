@@ -35,8 +35,28 @@
 					<div class="run-list-meta">{{svg "octicon-calendar" 16}}{{DateUtils.TimeSince .Updated}}</div>
 					<div class="run-list-meta">{{svg "octicon-stopwatch" 16}}{{.Duration}}</div>
 				</div>
+				{{if $.Permission.CanWrite $.UnitTypeActions}}
+					<button class="small danger button delete-button{{if not .Status.IsDone}} disabled{{end}}"
+							data-url="{{if .Link}}{{.Link}}{{else}}{{$.Link}}/{{.Index}}{{end}}/delete"
+							data-modal-id="delete-run"
+							data-tooltip-content="{{ctx.Locale.Tr "actions.runs.delete.button_tooltip"}}"
+							{{if not .Status.IsDone}}disabled{{end}}
+					>
+						{{svg "octicon-trash"}}
+					</button>
+				{{end}}
 			</div>
 		</div>
 	{{end}}
+	<div class="ui g-modal-confirm delete modal" id="delete-run">
+		<div class="header">
+			{{svg "octicon-trash"}}
+			{{ctx.Locale.Tr "actions.runs.delete.modal_header"}}
+		</div>
+		<div class="content">
+			<p>{{ctx.Locale.Tr "actions.runs.delete.modal_description"}}</p>
+		</div>
+		{{template "base/modal_actions_confirm" .}}
+	</div>
 </div>
 {{template "base/paginate" .}}
