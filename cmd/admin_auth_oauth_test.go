@@ -302,6 +302,7 @@ func TestAddOauth(t *testing.T) {
 			},
 			getAuthSourceByID: func(ctx context.Context, id int64) (*auth.Source, error) {
 				assert.FailNow(t, "should not call getAuthSourceByID", "case: %d", n)
+				//nolint:nilnil
 				return nil, nil
 			},
 		}

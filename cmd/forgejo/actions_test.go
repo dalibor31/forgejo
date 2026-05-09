@@ -15,41 +15,38 @@ import (
 
 func TestActions_getLabels(t *testing.T) {
 	type testCase struct {
-		args      []string
-		hasLabels bool
-		hasError  bool
-		labels    []string
+		args     []string
+		hasError bool
+		labels   []string
 	}
 	type resultType struct {
-		labels *[]string
+		labels []string
 		err    error
 	}
 
 	cases := []testCase{
 		{
-			args:      []string{"x"},
-			hasLabels: true,
-			hasError:  false,
-			labels:    []string{""},
+			args:     []string{"x"},
+			hasError: false,
+			labels:   []string{""},
 		}, {
-			args:      []string{"x", "--labels", "a,b"},
-			hasLabels: true,
-			hasError:  false,
-			labels:    []string{"a", "b"},
+			args:     []string{"x", "--labels", "a,b"},
+			hasError: false,
+			labels:   []string{"a", "b"},
 		}, {
-			args:      []string{"x", "--keep-labels"},
-			hasLabels: false,
-			hasError:  false,
+			args:     []string{"x", "--keep-labels"},
+			hasError: false,
+			labels:   []string{},
 		}, {
-			args:      []string{"x", "--keep-labels", "--labels", "a,b"},
-			hasLabels: false,
-			hasError:  true,
+			args:     []string{"x", "--keep-labels", "--labels", "a,b"},
+			hasError: true,
+			labels:   []string{},
 		}, {
 			// this edge-case exists because that's what actually happens
 			// when no '--labels ...' options are present
-			args:      []string{"x", "--keep-labels", "--labels", ""},
-			hasLabels: false,
-			hasError:  false,
+			args:     []string{"x", "--keep-labels", "--labels", ""},
+			hasError: false,
+			labels:   []string{},
 		},
 	}
 
@@ -71,12 +68,7 @@ func TestActions_getLabels(t *testing.T) {
 
 			// Test the results
 			require.NotNil(t, result)
-			if c.hasLabels {
-				assert.NotNil(t, result.labels)
-				assert.Equal(t, c.labels, *result.labels)
-			} else {
-				assert.Nil(t, result.labels)
-			}
+			assert.Equal(t, c.labels, result.labels)
 			if c.hasError {
 				require.Error(t, result.err)
 			} else {
